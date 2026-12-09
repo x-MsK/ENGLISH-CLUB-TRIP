@@ -53,6 +53,14 @@ th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vert
 .trk{display:grid;gap:14px;margin-top:24px}.item{background:#fff;border:1px solid var(--line);border-radius:14px}.item summary{cursor:pointer;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600}
 .item form{padding:6px 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 label{font-size:13px;font-weight:600;display:grid;gap:4px}input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}textarea{min-height:70px}.full{grid-column:1/-1}
+.vote{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}.vote .lead{color:#ffffffb0}
+.vform{background:#fff;color:var(--ink);border-radius:18px;padding:24px;margin-top:26px;display:grid;gap:18px}
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.vrow{grid-template-columns:1fr}}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;border:0;padding:0;margin:0}.opts legend{font-weight:600;font-size:13px;margin-bottom:8px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;width:1px;height:1px}.opt span{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14.5px;transition:all .2s}
+.opt span small{display:block;color:var(--mut);font-size:12px}.opt input:checked+span{border-color:var(--acc);background:#fbf3e2;box-shadow:0 0 0 2px var(--acc)}.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.vmsg{border-radius:10px;padding:12px 14px;font-size:14.5px}.vmsg.ok{background:#dcefe6;color:#1d5a40}.vmsg.err{background:#f8e1dc;color:#8a2a1a}.vmsg.info{background:#fbf3e2;color:#7a4e12}
+.err-t{color:#8a2a1a;font-size:12.5px;font-weight:500}
 footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px))}footer p{opacity:.8;max-width:620px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}.sr{position:absolute;left:-9999px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -61,14 +69,14 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <body>
 <a class="sr" href="#opps">Skip to opportunities</a>
 <nav aria-label="Main"><div class="wrap"><b>English Club · 2027</b><ul>
-<li><a href="#opps">Opportunities</a></li><li><a href="#map">Map</a></li><li><a href="#compare">Compare</a></li><li><a href="#plan">Itinerary</a></li><li><a href="#why">Why it matters</a></li><li><a href="#track">Tracker</a></li></ul></div></nav>
+<li><a href="#opps">Opportunities</a></li><li><a href="#map">Map</a></li><li><a href="#compare">Compare</a></li><li><a href="#plan">Itinerary</a></li><li><a href="#why">Why it matters</a></li><li><a href="#track">Tracker</a></li><li><a href="#vote">Vote</a></li></ul></div></nav>
 
 <header class="hero"><div class="wrap">
 <div class="eyebrow">English Club · University Field Trips</div>
 <h1>Explore Beyond the Classroom.</h1>
 <p class="sub">Discover a new way to learn, communicate, and connect through unforgettable experiences across Riyadh.</p>
 <div class="pills"><span class="pill">January 2027</span><span class="pill">30–50 students</span><span class="pill">Riyadh, Saudi Arabia</span><span class="pill">Flexible budget</span></div>
-<a class="btn" href="#opps">Explore Opportunities</a>
+<a class="btn" href="#opps">Explore Opportunities</a> <a class="btn" style="background:transparent;color:#fff;border:1px solid #ffffff66;margin-left:8px" href="#vote">Vote for your favourite</a>
 </div></header>
 
 <section><div class="wrap two"><div><div class="eyebrow">Introduction</div><h2>Learning that happens out loud.</h2></div>
@@ -110,6 +118,21 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <section id="track" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap"><div class="eyebrow">Booking and inquiry tracker</div><h2>Track every conversation</h2>
 <p class="lead"><b>Limitations:</b> this is a demo tracker. Entries are saved only in this browser’s local storage (if the browser allows it), are not shared between devices or people, and nothing here sends emails or makes bookings. Contacts must be entered by the club once verified.</p>
 <div style="margin-top:14px"><button class="btn sec sm" id="reset">Clear all tracker entries</button></div><div id="trk" class="trk"></div></div></section>
+
+<section id="vote" class="vote"><div class="wrap">
+<div class="eyebrow">Student vote</div><h2>Which trip would you enjoy most?</h2>
+<p class="lead">Help the English Club decide. Enter your name and university ID, then choose the one opportunity you think would be the most enjoyable. One vote per student.</p>
+<form id="vform" class="vform" novalidate>
+<div id="vstate" class="vmsg info" role="status" hidden></div>
+<div class="vrow">
+<label>Full name<input id="vname" name="name" autocomplete="name" required maxlength="80"><span class="err-t" id="ename"></span></label>
+<label>University ID<input id="vid" name="uid" inputmode="numeric" autocomplete="off" required maxlength="15"><span class="err-t" id="eid"></span></label>
+</div>
+<fieldset class="opts" id="vopts"><legend>Your choice</legend></fieldset><span class="err-t" id="eopt"></span>
+<p class="meta" style="margin:0">Your name and university ID are sent only to the English Club organizers, to count votes and remove duplicates. They are not shown on this website.</p>
+<div><button class="btn" id="vsend" type="submit">Submit my vote</button></div>
+<div id="vres" class="vmsg" role="status" aria-live="polite" hidden></div>
+</form></div></section>
 
 <footer><div class="wrap"><h2>English Club – University Field Trips 2027</h2><p>Riyadh, Saudi Arabia · January 2027</p><p>Thank you for considering these proposals. We look forward to working with the university to turn them into well-organized, meaningful experiences for our students.</p></div></footer>
 
@@ -153,6 +176,7 @@ var dl=el("dl");[["Location",o.loc],["Date / time",o.when],["About",o.d],["Engli
 if(o.email){dl.appendChild(el("dt",{},"Group visit contact (from the proposal brief)"));dl.appendChild(el("dd",{},"Email: "+o.email+" · Phone: "+o.phone))}
 w.appendChild(dl);var t=el("div",{"class":"tc"});t.appendChild(el("b",{},"To be confirmed: "));t.appendChild(document.createTextNode(o.t.join(", ")+"."));w.appendChild(t);
 var r=el("div",{style:"display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"});var l=el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},"Open directions in Google Maps");r.appendChild(l);
+var vb=el("a",{"class":"btn sm sec",href:"#vote"},"Vote for this trip");vb.onclick=function(e){e.preventDefault();d.close();pickVote(o.id)};r.appendChild(vb);
 var tk=el("a",{"class":"btn sm sec",href:"#track-"+o.id},"Go to tracker");tk.onclick=function(e){e.preventDefault();d.close();var it=document.getElementById("item-"+o.id);it.open=true;it.scrollIntoView({behavior:"smooth",block:"center"})};r.appendChild(tk);w.appendChild(r);b.appendChild(w);d.showModal()}
 $("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 $("#q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();render()});
@@ -189,6 +213,32 @@ var row=el("div",{"class":"full",style:"display:flex;gap:12px;align-items:center
 buildTrk();
 $("#reset").onclick=function(){store={};try{localStorage.removeItem(KEY)}catch(e){}buildTrk()};
 render();
+
+/* ===== STUDENT VOTE =====
+   Votes go to the club's Google Form. Fill in FORM below once the form exists:
+   action = the form link with /viewform replaced by /formResponse
+   name / uid / choice = the entry IDs of the three questions (e.g. "entry.123456789").
+   The "choice" question's options must match the venue names in VOTE_NAMES exactly. */
+var FORM={action:"https://docs.google.com/forms/d/e/1FAIpQLSexjqA6mY7xo5MDWlecJHXgeG8K9FkODa6serekElGVqjoQNg/formResponse",name:"entry.87424633",uid:"entry.782604250",choice:"entry.1200511810"};
+var VOTE_NAMES={tuwaiq:"Tuwaiq Sculpture 2027",fmf:"Future Minerals Forum 2027",formamun:"FormaMUN Riyadh 2027",cot:"Culture on Tap - JAX District",gee:"Gulf Education Exhibition 2027",dialogue:"Dialogue Exhibition",misk:"Misk Art Institute",science:"King Salman Science Oasis",sensas:"SENSAS Riyadh",ithra:"Ithra (Dhahran trip)"};
+var FORM_READY=!!(FORM.action&&FORM.name&&FORM.uid&&FORM.choice);
+(function(){var box=$("#vopts");D.forEach(function(o){var l=el("label",{"class":"opt"});var i=el("input",{type:"radio",name:"choice",value:o.id});l.appendChild(i);var sp=el("span",{},VOTE_NAMES[o.id]);sp.appendChild(el("small",{},o.c[0]));l.appendChild(sp);box.appendChild(l)});
+var st=$("#vstate");if(!FORM_READY){st.hidden=false;st.textContent="Voting is not open yet. The organizers have not connected the vote to their results sheet, so votes cannot be submitted.";$("#vsend").disabled=true;$("#vsend").style.opacity=".5"}
+var done=null;try{done=localStorage.getItem("ec2027-voted")}catch(e){}
+if(done&&FORM_READY){var r=$("#vres");r.hidden=false;r.className="vmsg info";r.textContent="A vote has already been sent from this device. If someone else is using it, they can still vote; duplicate IDs are removed when votes are counted."}})();
+function pickVote(id){var i=document.querySelector('#vopts input[value="'+id+'"]');if(i){i.checked=true}$("#vote").scrollIntoView({behavior:"smooth"});setTimeout(function(){$("#vname").focus({preventScroll:true})},500)}
+$("#vform").addEventListener("submit",function(e){e.preventDefault();var ok=true;
+var n=$("#vname").value.trim(),u=$("#vid").value.trim(),c=document.querySelector('#vopts input:checked');
+$("#ename").textContent=n.length<3?"Please enter your full name.":"";if(n.length<3)ok=false;
+var good=/^[0-9]{5,15}$/.test(u);$("#eid").textContent=good?"":"Please enter your university ID (numbers only).";if(!good)ok=false;
+$("#eopt").textContent=c?"":"Please choose one opportunity.";if(!c)ok=false;
+var r=$("#vres");if(!ok){r.hidden=false;r.className="vmsg err";r.textContent="Please fix the highlighted fields.";return}
+if(!FORM_READY){r.hidden=false;r.className="vmsg err";r.textContent="Voting is not open yet, so your vote was not sent.";return}
+var b=new URLSearchParams();b.append(FORM.name,n);b.append(FORM.uid,u);b.append(FORM.choice,VOTE_NAMES[c.value]);
+var btn=$("#vsend");btn.disabled=true;btn.textContent="Sending…";
+fetch(FORM.action,{method:"POST",mode:"no-cors",body:b}).then(function(){r.hidden=false;r.className="vmsg ok";r.textContent="Thank you, "+n.split(" ")[0]+". Your vote for "+VOTE_NAMES[c.value]+" was sent.";try{localStorage.setItem("ec2027-voted","1")}catch(e){}$("#vform").reset()})
+.catch(function(){r.hidden=false;r.className="vmsg err";r.textContent="Your vote could not be sent. Check your internet connection and try again."})
+.then(function(){btn.disabled=false;btn.textContent="Submit my vote"})});
 </script>
 </body>
 </html>
