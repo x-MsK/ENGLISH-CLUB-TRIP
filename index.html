@@ -80,7 +80,7 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <body>
 <a class="sr" href="#opps" data-t="skip"></a>
 <nav aria-label="Main"><div class="wrap"><b>English Club · 2027</b><ul>
-<li><a href="#opps" data-t="nOpps"></a></li><li><a href="#map" data-t="nMap"></a></li><li><a href="#compare" data-t="nCompare"></a></li><li><a href="#plan" data-t="nPlan"></a></li><li><a href="#why" data-t="nWhy"></a></li><li><a href="#track" data-t="nTrack"></a></li><li><a href="#vote" data-t="nVote"></a></li></ul>
+<li><a href="#opps" data-t="nOpps"></a></li><li><a href="#map" data-t="nMap"></a></li><li><a href="#compare" data-t="nCompare"></a></li><li><a href="#plan" data-t="nPlan"></a></li><li><a href="#why" data-t="nWhy"></a></li><li><a href="#vote" data-t="nVote"></a></li></ul>
 <button class="lang" id="lang" type="button"></button></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -127,9 +127,6 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <div class="exec"><b data-t="exB"></b> <span data-t="exP"></span></div>
 <div class="obj" id="obj"></div></div></section>
 
-<section id="track" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap"><div class="eyebrow" data-t="tEye"></div><h2 data-t="tH"></h2>
-<p class="lead"><b data-t="tLimB"></b> <span data-t="tLim"></span></p>
-<div style="margin-top:14px"><button class="btn sec sm" id="reset" type="button" data-t="tReset"></button></div><div id="trk" class="trk"></div></div></section>
 
 <section id="vote" class="vote"><div class="wrap">
 <div class="eyebrow" data-t="vEye"></div><h2 data-t="vH"></h2>
@@ -162,7 +159,7 @@ why:"Why it helps",act:"Suggested activity",avail:"Availability: To be confirmed
 dLoc:"Location",dDate:"Date / time",dAbout:"About",dVal:"English Club value",dAct:"Suggested activity",dBook:"Booking status",dBookV:"Not contacted (see tracker). Availability: To be confirmed",tbcL:"To be confirmed: ",dirs:"Open directions in Google Maps",dirsS:"Directions in Google Maps",voteThis:"Vote for this trip",toTrack:"Go to tracker",close:"Close details",
 mEye:"Interactive map",mH:"Where the opportunities are",mP:"Choose a venue to see its real location on Google Maps. Use the category filters to narrow the list.",mNote:"Map data from Google. Each location comes from Google’s search for the venue’s name; for venues not confirmed yet, the map shows Riyadh only.",mPick:"Select a venue",mPickP:"Choose a venue from the list to show it on the map.",appleS:"Apple Maps",mTbcv:"Venue not confirmed yet, so the map shows Riyadh only.",mFrame:"Google Maps",mRiyadh:"Riyadh (schematic)",
 cEye:"Compare Opportunities",cH:"Side by side",cP:"Descriptions come from the proposal brief. No ratings are given and no group capacity is assumed: every group-related item remains to be confirmed.",
-th:["Name","Category","Location","Date","Educational value","Interactive potential","Group suitability","Booking status"],tbc:"To be confirmed",notC:"Not contacted",
+th:["Name","Category","Location","Date","Educational value","Interactive potential","Group suitability"],tbc:"To be confirmed",notC:"Not contacted",
 pEye:"Proposed itinerary",pH:"A suggested January 2027 schedule",pP:"Known dates are shown as published in the brief. Events that overlap are alternatives, not a plan to attend everything.",
 i1d:"7–9 January",i1p:"Student-led Model UN conference. Participation or observer access depends on eligibility.",i2d:"9 January · 7:00–7:45 PM",i2p:"Falls inside the FormaMUN window. Choose one or check session times before committing to both.",i3d:"12–14 January",i3p:"Professional-English and networking experience. Student access to be confirmed.",i4d:"Date to be confirmed",
 balH:"A balanced selection for 20 students",balP:"One suggestion, subject to confirmation: one professional or international experience (FormaMUN or Future Minerals Forum), one cultural evening (Culture on Tap), one team-building session (SENSAS), and one hands-on learning visit (Dialogue Exhibition or King Salman Science Oasis). Splitting the group into four teams of five keeps English practice active.",
@@ -186,7 +183,7 @@ why:"لماذا هي مفيدة",act:"النشاط المقترح",avail:"الت
 dLoc:"الموقع",dDate:"التاريخ / الوقت",dAbout:"نبذة",dVal:"الفائدة لنادي اللغة الإنجليزية",dAct:"النشاط المقترح",dBook:"حالة الحجز",dBookV:"لم يتم التواصل (انظر قسم المتابعة). التوفّر: لم يُؤكَّد بعد",tbcL:"لم يُؤكَّد بعد: ",dirs:"فتح الاتجاهات في خرائط Google",dirsS:"الاتجاهات في خرائط Google",voteThis:"صوّت لهذه الرحلة",toTrack:"الذهاب إلى المتابعة",close:"إغلاق التفاصيل",
 mEye:"خريطة تفاعلية",mH:"أين تقع الفرص",mP:"اختر مكانًا لترى موقعه الحقيقي على خرائط Google، واستخدم مرشّحات التصنيف لتصفية القائمة.",mNote:"بيانات الخريطة من Google. يُحدَّد كل موقع ببحث Google عن اسم المكان، وللأماكن التي لم تُؤكَّد بعد تعرض الخريطة مدينة الرياض فقط.",mPick:"اختر مكانًا",mPickP:"اختر مكانًا من القائمة لعرضه على الخريطة.",appleS:"خرائط Apple",mTbcv:"المكان لم يُؤكَّد بعد، لذلك تعرض الخريطة مدينة الرياض فقط.",mFrame:"خرائط Google",mRiyadh:"الرياض (رسم توضيحي)",
 cEye:"مقارنة الفرص",cH:"جنبًا إلى جنب",cP:"الأوصاف مأخوذة من ملخص المقترح. لا توجد تقييمات، ولم نفترض أي سعة للمجموعات: كل ما يتعلق بالمجموعة لم يُؤكَّد بعد.",
-th:["الاسم","التصنيف","الموقع","التاريخ","القيمة التعليمية","الجانب التفاعلي","ملاءمة المجموعة","حالة الحجز"],tbc:"لم يُؤكَّد بعد",notC:"لم يتم التواصل",
+th:["الاسم","التصنيف","الموقع","التاريخ","القيمة التعليمية","الجانب التفاعلي","ملاءمة المجموعة"],tbc:"لم يُؤكَّد بعد",notC:"لم يتم التواصل",
 pEye:"البرنامج المقترح",pH:"جدول مقترح لشهر يناير 2027",pP:"التواريخ المعروفة معروضة كما وردت في الملخص. الفعاليات المتداخلة بدائل لبعضها، وليست خطة لحضورها كلها.",
 i1d:"7–9 يناير",i1p:"مؤتمر لنموذج الأمم المتحدة يديره طلاب. المشاركة أو الحضور كمراقبين يعتمد على الأهلية.",i2d:"9 يناير · 7:00–7:45 مساءً",i2p:"يقع ضمن أيام FormaMUN. اختر أحدهما أو تحقّق من أوقات الجلسات قبل الالتزام بالاثنين.",i3d:"12–14 يناير",i3p:"تجربة في الإنجليزية المهنية وبناء العلاقات. إمكانية دخول الطلاب لم تُؤكَّد بعد.",i4d:"التاريخ لم يُؤكَّد بعد",
 balH:"تشكيلة متوازنة لـ 20 طالبًا",balP:"اقتراح واحد، بشرط التأكيد: تجربة مهنية أو دولية واحدة (FormaMUN أو Future Minerals Forum)، وأمسية ثقافية (Culture on Tap)، وجلسة لبناء الفريق (SENSAS)، وزيارة تعليمية عملية (معرض الحوار أو واحة الملك سلمان للعلوم). تقسيم المجموعة إلى أربعة فرق من خمسة طلاب يُبقي ممارسة الإنجليزية نشطة.",
@@ -263,11 +260,11 @@ function am(o){return"https://maps.apple.com/?daddr="+encodeURIComponent(o.tbcv?
 function mapSrc(o){var ok=o&&!o.tbcv;return"https://maps.google.com/maps?q="+encodeURIComponent(ok?o.q:"Riyadh, Saudi Arabia")+"&hl="+(LANG==="ar"?"ar":"en")+"&z="+(ok?15:11)+"&output=embed"}
 function openD(o){var t=L(),x=X(o),d=$("#dlg"),b=$("#dbody");b.innerHTML="";var a=art(o);var cl=el("button",{"class":"x",type:"button","aria-label":t.close},"×");cl.onclick=function(){d.close()};a.appendChild(cl);b.appendChild(a);
 var w=el("div",{"class":"dlg"});w.appendChild(el("h3",{id:"dt"},x.n));w.appendChild(el("div",{"class":"meta"},o.c.map(catName).join(" · ")));
-var dl=el("dl");[[t.dLoc,x.loc],[t.dDate,x.when],[t.dAbout,x.d],[t.dVal,x.w],[t.dAct,x.a],[t.dBook,t.dBookV]].forEach(function(r){dl.appendChild(el("dt",{},r[0]));dl.appendChild(el("dd",{},r[1]))});
+var dl=el("dl");[[t.dLoc,x.loc],[t.dDate,x.when],[t.dAbout,x.d],[t.dVal,x.w],[t.dAct,x.a]].forEach(function(r){dl.appendChild(el("dt",{},r[0]));dl.appendChild(el("dd",{},r[1]))});
 w.appendChild(dl);var tc=el("div",{"class":"tc"});tc.appendChild(el("b",{},t.tbcL));tc.appendChild(document.createTextNode(x.t.join(LANG==="ar"?"، ":", ")+"."));w.appendChild(tc);
 var r=el("div",{"class":"btns",style:"margin-top:18px"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirs));r.appendChild(el("a",{"class":"btn sm sec",href:am(o),target:"_blank",rel:"noopener"},t.appleS));
 var vb=el("a",{"class":"btn sm sec",href:"#vote"},t.voteThis);vb.onclick=function(e){e.preventDefault();d.close();pickVote(o.id)};r.appendChild(vb);
-var tk=el("a",{"class":"btn sm sec",href:"#track"},t.toTrack);tk.onclick=function(e){e.preventDefault();d.close();var it=document.getElementById("item-"+o.id);it.open=true;it.scrollIntoView({behavior:"smooth",block:"center"})};r.appendChild(tk);w.appendChild(r);b.appendChild(w);d.showModal()}
+w.appendChild(r);b.appendChild(w);d.showModal()}
 $("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 $("#q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();render()});
 
@@ -280,21 +277,8 @@ function pop(o){popId=o?o.id:null;var t=L(),p=$("#pop");p.innerHTML="";setMap(o)
 p.appendChild(el("h3",{},o.k+". "+x.n));p.appendChild(el("p",{"class":"meta"},o.c.map(catName).join(" · ")));p.appendChild(el("p",{},x.loc));if(o.tbcv)p.appendChild(el("p",{"class":"tc"},t.mTbcv));
 var r=el("div",{"class":"btns"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirsS));r.appendChild(el("a",{"class":"btn sm sec",href:am(o),target:"_blank",rel:"noopener"},t.appleS));var b=el("button",{"class":"btn sm sec",type:"button"},t.details);b.onclick=function(){openD(o)};r.appendChild(b);p.appendChild(r)}
 
-function table(){var t=L(),tb=$("#tb");tb.innerHTML="";D.forEach(function(o){var x=X(o),r=el("tr");[x.n,o.c.map(catName).join(LANG==="ar"?"، ":", "),x.loc,x.when,x.w,x.i,t.tbc+": "+x.t.slice(0,2).join(LANG==="ar"?"، ":", "),t.notC].forEach(function(v){r.appendChild(el("td",{},v))});tb.appendChild(r)})}
+function table(){var t=L(),tb=$("#tb");tb.innerHTML="";D.forEach(function(o){var x=X(o),r=el("tr");[x.n,o.c.map(catName).join(LANG==="ar"?"، ":", "),x.loc,x.when,x.w,x.i,t.tbc+": "+x.t.slice(0,2).join(LANG==="ar"?"، ":", ")].forEach(function(v){r.appendChild(el("td",{},v))});tb.appendChild(r)})}
 
-var KEY="ec2027-tracker",store={};try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
-var ST=T.en.st,FK=["contact","email","phone","cost","cap","dates"],FT=["text","email","tel","text","text","text"];
-function stLabel(v){var i=ST.indexOf(v);return L().st[i<0?0:i]}
-function buildTrk(){var t=L(),T2=$("#trk");T2.innerHTML="";D.forEach(function(o){var v=store[o.id]||{};var dt=el("details",{"class":"item",id:"item-"+o.id});var sm=el("summary");sm.appendChild(el("span",{},o.k+". "+X(o).n));var bd=el("span",{"class":"st"+(v.status==="Booking confirmed"?" ok":"")},stLabel(v.status||ST[0]));sm.appendChild(bd);dt.appendChild(sm);
-var f=el("form");f.onsubmit=function(e){e.preventDefault()};
-var l=el("label",{},t.fStatus);var s=el("select");ST.forEach(function(x,i){var op=el("option",{value:x},t.st[i]);if((v.status||ST[0])===x)op.selected=true;s.appendChild(op)});l.appendChild(s);f.appendChild(l);
-var inp={status:s};FK.forEach(function(k,i){var lb=el("label",{},t.fl[i]);var ip=el("input",{type:FT[i]});if(k==="email"||k==="phone")ip.setAttribute("dir","ltr");ip.value=v[k]||"";inp[k]=ip;lb.appendChild(ip);f.appendChild(lb)});
-var nl=el("label",{"class":"full"},t.fNotes);var na=el("textarea");na.value=v.notes||"";inp.notes=na;nl.appendChild(na);f.appendChild(nl);
-var sv=el("button",{"class":"btn sm",type:"button"},t.save);var msg=el("span",{"class":"meta","aria-live":"polite"});
-sv.onclick=function(){var r={};for(var k in inp)r[k]=inp[k].value;store[o.id]=r;save();bd.textContent=stLabel(r.status);bd.className="st"+(r.status==="Booking confirmed"?" ok":"");msg.textContent=L().saved};
-var row=el("div",{"class":"full",style:"display:flex;gap:12px;align-items:center"});row.appendChild(sv);row.appendChild(msg);f.appendChild(row);dt.appendChild(f);T2.appendChild(dt)})}
-$("#reset").onclick=function(){store={};try{localStorage.removeItem(KEY)}catch(e){}buildTrk()};
 
 /* ===== STUDENT VOTE =====
    Votes go to the club's Google Form. The choice values sent must match the form's options exactly. */
@@ -323,7 +307,7 @@ fetch(FORM.action,{method:"POST",mode:"no-cors",body:b}).then(function(){r.hidde
 .then(function(){btn.disabled=false;btn.textContent=L().vSend})});
 
 function renderAll(){applyStatic();mkChips($("#chips"),function(c){sel=c;render()},function(){return sel});mkChips($("#mchips"),function(c){ms=c;drawMap()},function(){return ms});
-render();drawMap();pop(popId?D.filter(function(o){return o.id===popId})[0]:null);table();buildTrk();buildVote();["ename","eid","eopt"].forEach(function(k){$("#"+k).textContent=""})}
+render();drawMap();pop(popId?D.filter(function(o){return o.id===popId})[0]:null);table();buildVote();["ename","eid","eopt"].forEach(function(k){$("#"+k).textContent=""})}
 $("#lang").onclick=function(){LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("ec2027-lang",LANG)}catch(e){}var d=$("#dlg");if(d.open)d.close();var r=$("#vres");if(r.dataset.k!=="done")r.hidden=true;renderAll()};
 renderAll();
 </script>
