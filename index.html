@@ -47,6 +47,9 @@ dialog .art{height:120px}.dlg{padding:24px}.dlg h3{font-size:28px;margin-bottom:
 .tc{background:#fbf3e2;border-inline-start:4px solid var(--acc);padding:10px 14px;border-radius:6px}
 .mapbox{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:24px}@media(max-width:820px){.mapbox{grid-template-columns:1fr}}
 .map{background:#0e2342;border:1px solid #ffffff22;border-radius:16px;padding:8px}.map svg{width:100%;height:auto;display:block}
+.map iframe{width:100%;height:440px;border:0;border-radius:12px;display:block;background:#0e2342}@media(max-width:820px){.map iframe{height:320px}}
+.mside{display:grid;gap:14px;align-content:start}.mlist{display:grid;gap:8px;max-height:250px;overflow:auto;padding-inline-end:4px}
+.mitem{display:flex;gap:10px;align-items:center;text-align:start;background:#ffffff10;border:1px solid #ffffff25;color:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}.mitem b{background:var(--acc);color:var(--navy);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none;font-size:13px}.mitem[aria-pressed=true]{background:#fff;color:var(--navy)}
 .node{cursor:pointer}.node:focus-visible circle,.node:hover circle{stroke:#fff;stroke-width:3}
 .pop{background:#fff;color:var(--ink);border-radius:16px;padding:20px;min-height:200px}.pop h3{font-size:22px}
 .note{font-size:13px;color:#ffffff99;margin-top:10px}
@@ -102,8 +105,8 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <div class="eyebrow" data-t="mEye"></div><h2 data-t="mH"></h2>
 <p class="lead" data-t="mP"></p>
 <div id="mchips" class="chips" role="group" style="margin-top:20px"></div>
-<div class="mapbox"><div class="map"><svg id="svg" viewBox="0 0 700 380" role="img"></svg><p class="note" style="padding:0 10px" data-t="mNote"></p></div>
-<div id="pop" class="pop" aria-live="polite"></div></div>
+<div class="mapbox"><div class="map"><iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><p class="note" style="padding:0 10px" data-t="mNote"></p></div>
+<div class="mside"><div id="mlist" class="mlist"></div><div id="pop" class="pop" aria-live="polite"></div></div></div>
 </div></section>
 
 <section id="compare"><div class="wrap"><div class="eyebrow" data-t="cEye"></div><h2 data-t="cH"></h2>
@@ -157,7 +160,7 @@ oEye:"Opportunities",oH:"Nine ways to learn in January 2027",oP:"Every item belo
 search:"Search venues, skills, activities…",all:"All",shown:"{a} of {b} opportunities shown",noMatch:"No opportunities match. Try a different search or category.",
 why:"Why it helps",act:"Suggested activity",avail:"Availability: To be confirmed",details:"View Details",
 dLoc:"Location",dDate:"Date / time",dAbout:"About",dVal:"English Club value",dAct:"Suggested activity",dBook:"Booking status",dBookV:"Not contacted (see tracker). Availability: To be confirmed",tbcL:"To be confirmed: ",dirs:"Open directions in Google Maps",dirsS:"Directions in Google Maps",voteThis:"Vote for this trip",toTrack:"Go to tracker",close:"Close details",
-mEye:"Interactive map",mH:"Where the opportunities are",mP:"Select a marker for details. Use the category filters to show or hide venues.",mNote:"Schematic diagram, not to scale. Marker positions are illustrative only; no coordinates are claimed. Use the Directions button for each venue’s real location in Google Maps.",mPick:"Select a marker",mPickP:"Venue details appear here.",mRiyadh:"Riyadh (schematic)",
+mEye:"Interactive map",mH:"Where the opportunities are",mP:"Choose a venue to see its real location on Google Maps. Use the category filters to narrow the list.",mNote:"Map data from Google. Each location comes from Google’s search for the venue’s name; for venues not confirmed yet, the map shows Riyadh only.",mPick:"Select a venue",mPickP:"Choose a venue from the list to show it on the map.",appleS:"Apple Maps",mTbcv:"Venue not confirmed yet, so the map shows Riyadh only.",mFrame:"Google Maps",mRiyadh:"Riyadh (schematic)",
 cEye:"Compare Opportunities",cH:"Side by side",cP:"Descriptions come from the proposal brief. No ratings are given and no group capacity is assumed: every group-related item remains to be confirmed.",
 th:["Name","Category","Location","Date","Educational value","Interactive potential","Group suitability","Booking status"],tbc:"To be confirmed",notC:"Not contacted",
 pEye:"Proposed itinerary",pH:"A suggested January 2027 schedule",pP:"Known dates are shown as published in the brief. Events that overlap are alternatives, not a plan to attend everything.",
@@ -181,7 +184,7 @@ oEye:"الفرص",oH:"تسع طرق للتعلّم في يناير 2027",oP:"ك�
 search:"ابحث عن مكان أو مهارة أو نشاط…",all:"الكل",shown:"عرض {a} من {b} فرص",noMatch:"لا توجد فرص مطابقة. جرّب بحثًا أو تصنيفًا آخر.",
 why:"لماذا هي مفيدة",act:"النشاط المقترح",avail:"التوفّر: لم يُؤكَّد بعد",details:"عرض التفاصيل",
 dLoc:"الموقع",dDate:"التاريخ / الوقت",dAbout:"نبذة",dVal:"الفائدة لنادي اللغة الإنجليزية",dAct:"النشاط المقترح",dBook:"حالة الحجز",dBookV:"لم يتم التواصل (انظر قسم المتابعة). التوفّر: لم يُؤكَّد بعد",tbcL:"لم يُؤكَّد بعد: ",dirs:"فتح الاتجاهات في خرائط Google",dirsS:"الاتجاهات في خرائط Google",voteThis:"صوّت لهذه الرحلة",toTrack:"الذهاب إلى المتابعة",close:"إغلاق التفاصيل",
-mEye:"خريطة تفاعلية",mH:"أين تقع الفرص",mP:"اختر علامة لعرض التفاصيل، واستخدم مرشّحات التصنيف لإظهار الأماكن أو إخفائها.",mNote:"رسم توضيحي وليس بمقياس رسم. مواقع العلامات تقريبية للتوضيح فقط ولا تمثّل إحداثيات حقيقية. استخدم زر الاتجاهات لمعرفة الموقع الحقيقي لكل مكان في خرائط Google.",mPick:"اختر علامة",mPickP:"تظهر تفاصيل المكان هنا.",mRiyadh:"الرياض (رسم توضيحي)",
+mEye:"خريطة تفاعلية",mH:"أين تقع الفرص",mP:"اختر مكانًا لترى موقعه الحقيقي على خرائط Google، واستخدم مرشّحات التصنيف لتصفية القائمة.",mNote:"بيانات الخريطة من Google. يُحدَّد كل موقع ببحث Google عن اسم المكان، وللأماكن التي لم تُؤكَّد بعد تعرض الخريطة مدينة الرياض فقط.",mPick:"اختر مكانًا",mPickP:"اختر مكانًا من القائمة لعرضه على الخريطة.",appleS:"خرائط Apple",mTbcv:"المكان لم يُؤكَّد بعد، لذلك تعرض الخريطة مدينة الرياض فقط.",mFrame:"خرائط Google",mRiyadh:"الرياض (رسم توضيحي)",
 cEye:"مقارنة الفرص",cH:"جنبًا إلى جنب",cP:"الأوصاف مأخوذة من ملخص المقترح. لا توجد تقييمات، ولم نفترض أي سعة للمجموعات: كل ما يتعلق بالمجموعة لم يُؤكَّد بعد.",
 th:["الاسم","التصنيف","الموقع","التاريخ","القيمة التعليمية","الجانب التفاعلي","ملاءمة المجموعة","حالة الحجز"],tbc:"لم يُؤكَّد بعد",notC:"لم يتم التواصل",
 pEye:"البرنامج المقترح",pH:"جدول مقترح لشهر يناير 2027",pP:"التواريخ المعروفة معروضة كما وردت في الملخص. الفعاليات المتداخلة بدائل لبعضها، وليست خطة لحضورها كلها.",
@@ -205,13 +208,13 @@ ar:{n:"ملتقى طويق للنحت 2027 – الرياض آرت",loc:"شار�
 {id:"fmf",c:["intl","prof"],g:"#1d4e6b,#4aa3c9",m:[350,120],q:"King Abdulaziz International Conference Center, Riyadh",
 en:{n:"Future Minerals Forum 2027",loc:"King Abdulaziz International Conference Center, Riyadh",when:"12–14 January 2027",d:"An international forum bringing together government representatives, global companies, investors and industry leaders.",w:"Professional English, listening, networking and public speaking.",a:"Attend selected sessions, explore exhibition areas, listen to international speakers and practice networking in English.",t:["Student access","Group registration","Ticket prices","Special university arrangements"],i:"Sessions, exhibition, networking"},
 ar:{n:"Future Minerals Forum 2027",loc:"مركز الملك عبدالعزيز الدولي للمؤتمرات، الرياض",when:"12–14 يناير 2027",d:"منتدى دولي يجمع ممثلين حكوميين وشركات عالمية ومستثمرين وقادة في القطاع.",w:"الإنجليزية المهنية، والاستماع، وبناء العلاقات المهنية، والتحدث أمام الجمهور.",a:"حضور جلسات مختارة، وزيارة مناطق المعرض، والاستماع لمتحدثين دوليين، وممارسة التواصل المهني بالإنجليزية.",t:["إمكانية دخول الطلاب","التسجيل الجماعي","أسعار التذاكر","ترتيبات خاصة بالجامعة"],i:"جلسات ومعرض وبناء علاقات"}},
-{id:"formamun",c:["prof","edu"],g:"#2b3a8a,#7f8fe0",m:[270,200],q:"FormaMUN Riyadh 2027",
+{id:"formamun",tbcv:1,c:["prof","edu"],g:"#2b3a8a,#7f8fe0",m:[270,200],q:"FormaMUN Riyadh 2027",
 en:{n:"FormaMUN – Riyadh 2027",loc:"Riyadh (venue to be confirmed)",when:"7–9 January 2027",d:"A student-led Model United Nations conference featuring diplomacy, negotiation, committees and public speaking.",w:"Debate, formal English, negotiation and critical thinking.",a:"Participate as a university delegation if eligible, or attend selected sessions as observers.",t:["University eligibility","Delegation capacity","Fees","Observer access"],i:"Committees and negotiation"},
 ar:{n:"FormaMUN – الرياض 2027",loc:"الرياض (المكان لم يُؤكَّد بعد)",when:"7–9 يناير 2027",d:"مؤتمر لنموذج الأمم المتحدة يديره طلاب، ويتضمن الدبلوماسية والتفاوض واللجان والتحدث أمام الجمهور.",w:"المناظرة، والإنجليزية الرسمية، والتفاوض، والتفكير النقدي.",a:"المشاركة كوفد جامعي إن كانت الجامعة مؤهلة، أو حضور جلسات مختارة كمراقبين.",t:["أهلية الجامعة","سعة الوفد","الرسوم","إمكانية الحضور كمراقبين"],i:"لجان وتفاوض"}},
 {id:"cot",c:["cult"],g:"#6b2d5c,#e08fb0",m:[90,80],q:"JAX District, Diriyah",
 en:{n:"Culture on Tap – JAX District",loc:"JAX District, Diriyah",when:"9 January 2027, 7:00–7:45 PM",d:"A cultural event with rapid-fire talks, trivia and discussions about culture and contemporary ideas. Languages: English and Arabic.",w:"Listening, speaking, cultural exchange and discussion.",a:"Attend as a group, prepare questions for speakers, and hold an English discussion afterward.",t:["Group seating","Registration","Q&A opportunities"],i:"Talks, trivia and Q&A"},
 ar:{n:"Culture on Tap – حي جاكس",loc:"حي جاكس، الدرعية",when:"9 يناير 2027، 7:00–7:45 مساءً",d:"فعالية ثقافية تضم محاضرات سريعة ومسابقات معلومات ونقاشات حول الثقافة والأفكار المعاصرة. اللغتان: الإنجليزية والعربية.",w:"الاستماع، والتحدث، والتبادل الثقافي، والنقاش.",a:"الحضور كمجموعة، وتحضير أسئلة للمتحدثين، وعقد نقاش بالإنجليزية بعد الفعالية.",t:["مقاعد المجموعة","التسجيل","فرص طرح الأسئلة"],i:"محاضرات ومسابقات وأسئلة"}},
-{id:"gee",c:["edu","prof"],g:"#2f6b4f,#8fd0a8",m:[430,250],q:"Gulf Education Exhibition 2027 Riyadh",
+{id:"gee",tbcv:1,c:["edu","prof"],g:"#2f6b4f,#8fd0a8",m:[430,250],q:"Gulf Education Exhibition 2027 Riyadh",
 en:{n:"Gulf Education Exhibition 2027",loc:"Riyadh (exact venue to be confirmed)",when:"January 2027 (exact dates to be confirmed)",d:"An education exhibition connecting educational institutions and visitors.",w:"Professional communication and confidence.",a:"Visit university stands, communicate with representatives and explore educational opportunities.",t:["Exact dates","Venue","Registration","Group access"],i:"Conversations with exhibitors"},
 ar:{n:"Gulf Education Exhibition 2027",loc:"الرياض (المكان الدقيق لم يُؤكَّد بعد)",when:"يناير 2027 (التواريخ الدقيقة لم تُؤكَّد بعد)",d:"معرض تعليمي يربط المؤسسات التعليمية بالزوار.",w:"التواصل المهني والثقة بالنفس.",a:"زيارة أجنحة الجامعات، والتحدث مع ممثليها، واستكشاف الفرص التعليمية.",t:["التواريخ الدقيقة","المكان","التسجيل","دخول المجموعة"],i:"محادثات مع العارضين"}},
 {id:"dialogue",c:["edu","cult"],g:"#8a3b2b,#e6a07f",m:[210,300],q:"King Abdulaziz Center for National Dialogue, Riyadh",
@@ -255,27 +258,27 @@ b.appendChild(el("h3",{},x.n));b.appendChild(el("div",{"class":"meta"},x.loc+" �
 b.appendChild(labeled(t.why,x.w));b.appendChild(labeled(t.act,x.a));
 var s=el("div");s.appendChild(el("span",{"class":"st"},t.avail));b.appendChild(s);
 var bt=el("button",{"class":"btn sm",type:"button"},t.details);bt.onclick=function(){openD(o)};b.appendChild(bt);c.appendChild(b);g.appendChild(c)})}
-function gm(o){return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(o.q)}
+function gm(o){return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(o.tbcv?"Riyadh, Saudi Arabia":o.q)}
+function am(o){return"https://maps.apple.com/?daddr="+encodeURIComponent(o.tbcv?"Riyadh, Saudi Arabia":o.q)}
+function mapSrc(o){var ok=o&&!o.tbcv;return"https://maps.google.com/maps?q="+encodeURIComponent(ok?o.q:"Riyadh, Saudi Arabia")+"&hl="+(LANG==="ar"?"ar":"en")+"&z="+(ok?15:11)+"&output=embed"}
 function openD(o){var t=L(),x=X(o),d=$("#dlg"),b=$("#dbody");b.innerHTML="";var a=art(o);var cl=el("button",{"class":"x",type:"button","aria-label":t.close},"×");cl.onclick=function(){d.close()};a.appendChild(cl);b.appendChild(a);
 var w=el("div",{"class":"dlg"});w.appendChild(el("h3",{id:"dt"},x.n));w.appendChild(el("div",{"class":"meta"},o.c.map(catName).join(" · ")));
 var dl=el("dl");[[t.dLoc,x.loc],[t.dDate,x.when],[t.dAbout,x.d],[t.dVal,x.w],[t.dAct,x.a],[t.dBook,t.dBookV]].forEach(function(r){dl.appendChild(el("dt",{},r[0]));dl.appendChild(el("dd",{},r[1]))});
 w.appendChild(dl);var tc=el("div",{"class":"tc"});tc.appendChild(el("b",{},t.tbcL));tc.appendChild(document.createTextNode(x.t.join(LANG==="ar"?"، ":", ")+"."));w.appendChild(tc);
-var r=el("div",{"class":"btns",style:"margin-top:18px"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirs));
+var r=el("div",{"class":"btns",style:"margin-top:18px"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirs));r.appendChild(el("a",{"class":"btn sm sec",href:am(o),target:"_blank",rel:"noopener"},t.appleS));
 var vb=el("a",{"class":"btn sm sec",href:"#vote"},t.voteThis);vb.onclick=function(e){e.preventDefault();d.close();pickVote(o.id)};r.appendChild(vb);
 var tk=el("a",{"class":"btn sm sec",href:"#track"},t.toTrack);tk.onclick=function(e){e.preventDefault();d.close();var it=document.getElementById("item-"+o.id);it.open=true;it.scrollIntoView({behavior:"smooth",block:"center"})};r.appendChild(tk);w.appendChild(r);b.appendChild(w);d.showModal()}
 $("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 $("#q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();render()});
 
 var popId=null;
-function drawMap(){var t=L(),s=$("#svg");s.innerHTML="";s.setAttribute("aria-label",t.mH);var N="http://www.w3.org/2000/svg";
-function S(n,a){var e=document.createElementNS(N,n);for(var k in a)e.setAttribute(k,a[k]);return e}
-s.appendChild(S("ellipse",{cx:350,cy:200,rx:320,ry:170,fill:"#ffffff08",stroke:"#ffffff44","stroke-dasharray":"6 6"}));
-var lb=S("text",{x:350,y:362,fill:"#ffffff88","font-size":13,"text-anchor":"middle"});lb.textContent=t.mRiyadh;s.appendChild(lb);
-D.forEach(function(o){if(!match(o,ms,""))return;var g=S("g",{"class":"node",tabindex:0,role:"button","aria-label":X(o).n});g.appendChild(S("circle",{cx:o.m[0],cy:o.m[1],r:17,fill:"#c9a04a"}));var tx=S("text",{x:o.m[0],y:o.m[1]+5,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#0b1b33"});tx.textContent=o.k;g.appendChild(tx);
-var go=function(){pop(o)};g.addEventListener("click",go);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});s.appendChild(g)})}
-function pop(o){popId=o?o.id:null;var t=L(),p=$("#pop");p.innerHTML="";if(!o){p.appendChild(el("h3",{},t.mPick));p.appendChild(el("p",{},t.mPickP));return}var x=X(o);
-p.appendChild(el("h3",{},o.k+". "+x.n));p.appendChild(el("p",{"class":"meta"},o.c.map(catName).join(" · ")));p.appendChild(el("p",{},x.loc));p.appendChild(el("p",{},x.d));
-var r=el("div",{"class":"btns"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirsS));var b=el("button",{"class":"btn sm sec",type:"button"},t.details);b.onclick=function(){openD(o)};r.appendChild(b);p.appendChild(r)}
+function drawMap(){var box=$("#mlist");box.innerHTML="";var l=D.filter(function(o){return match(o,ms,"")});
+l.forEach(function(o){var b=el("button",{"class":"mitem",type:"button","aria-pressed":popId===o.id?"true":"false"});b.appendChild(el("b",{},String(o.k)));b.appendChild(el("span",{},X(o).n));b.onclick=function(){pop(o);drawMap()};box.appendChild(b)});
+if(popId&&!l.some(function(o){return o.id===popId}))pop(null)}
+function setMap(o){var f=$("#gmap"),src=mapSrc(o);f.setAttribute("title",L().mFrame);if(f.getAttribute("src")!==src)f.setAttribute("src",src)}
+function pop(o){popId=o?o.id:null;var t=L(),p=$("#pop");p.innerHTML="";setMap(o);if(!o){p.appendChild(el("h3",{},t.mPick));p.appendChild(el("p",{},t.mPickP));return}var x=X(o);
+p.appendChild(el("h3",{},o.k+". "+x.n));p.appendChild(el("p",{"class":"meta"},o.c.map(catName).join(" · ")));p.appendChild(el("p",{},x.loc));if(o.tbcv)p.appendChild(el("p",{"class":"tc"},t.mTbcv));
+var r=el("div",{"class":"btns"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirsS));r.appendChild(el("a",{"class":"btn sm sec",href:am(o),target:"_blank",rel:"noopener"},t.appleS));var b=el("button",{"class":"btn sm sec",type:"button"},t.details);b.onclick=function(){openD(o)};r.appendChild(b);p.appendChild(r)}
 
 function table(){var t=L(),tb=$("#tb");tb.innerHTML="";D.forEach(function(o){var x=X(o),r=el("tr");[x.n,o.c.map(catName).join(LANG==="ar"?"، ":", "),x.loc,x.when,x.w,x.i,t.tbc+": "+x.t.slice(0,2).join(LANG==="ar"?"، ":", "),t.notC].forEach(function(v){r.appendChild(el("td",{},v))});tb.appendChild(r)})}
 
