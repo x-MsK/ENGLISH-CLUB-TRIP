@@ -36,6 +36,12 @@ h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}.lead{color:var(--mut);max-
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;animation:in .5s both}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #0b1b3320}@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .art{height:150px;position:relative;color:#fff;display:flex;align-items:flex-end;padding:14px}.art span.n{position:absolute;inset-inline-end:14px;top:4px;font:700 64px Fraunces,serif;opacity:.22}
+.art img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art.hasph{height:190px}.art.hasph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0b1b33b0)}.art.hasph em{position:relative;z-index:1;background:#0b1b33cc}.art.hasph span.n{display:none}.art.hasph .x{z-index:2}dialog .art.hasph{height:240px}
+.pcap{font-size:12.5px;color:var(--mut);margin:0 0 6px}.pcap a{text-decoration:underline}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.share span{color:#ffffffc0;font-size:15px}.btn.wa{background:#1f7a4d;color:#fff}.vote .btn.ghost{padding:12px 20px}
+.sform{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:24px;display:grid;gap:16px;max-width:820px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:26px}.gal figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.gal img{width:100%;height:220px;object-fit:cover;display:block}.gal figcaption{padding:16px;display:grid;gap:8px}.gal blockquote{margin:0;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.45}html[lang=ar] .gal blockquote{font-family:inherit}.gal p{margin:0;font-size:14.5px}
+.gempty{margin-top:22px;border:1px dashed #cfc6b2;border-radius:14px;padding:26px;color:var(--mut)}
 .art em{font-style:normal;font-size:12px;background:#0006;border-radius:99px;padding:3px 10px}
 .cb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}.cb h3{font-size:21px}.meta{font-size:13px;color:var(--mut)}.cb p{margin:0;font-size:14.5px}
 .lbl{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy2)}html[lang=ar] .lbl{letter-spacing:0;font-size:13px}
@@ -148,9 +154,21 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <p class="meta" style="margin:0" data-t="vPriv"></p>
 <div class="btns"><button class="btn" id="vsend" type="submit"></button><button class="btn sec" id="vcancel" type="button" data-t="vCancel" hidden></button></div>
 <div id="vres" class="vmsg" role="status" aria-live="polite" hidden></div>
-</form></div></section>
+</form>
+<div class="share"><span data-t="shAsk"></span><a class="btn wa" id="wa" target="_blank" rel="noopener" data-t="shWa"></a><button class="btn ghost" id="cplink" type="button"></button></div>
+</div></section>
 
-<footer><div class="wrap"><h2 data-t="fH"></h2><p data-t="fLoc"></p><p data-t="fMsg"></p></div></footer>
+<section id="suggest"><div class="wrap"><div class="eyebrow" data-t="sgEye"></div><h2 data-t="sgH"></h2><p class="lead" data-t="sgP"></p>
+<form id="sform" class="sform" novalidate>
+<div class="vrow"><label><span data-t="sgPlace"></span><input id="splace" required maxlength="80"><span class="err-t" id="esplace"></span></label>
+<label><span data-t="sgName"></span><input id="sname" autocomplete="name" maxlength="80"></label></div>
+<label><span data-t="sgWhy"></span><textarea id="swhy" maxlength="300"></textarea></label>
+<div><button class="btn" id="ssend" type="submit"></button></div>
+<div id="sres" class="vmsg" role="status" aria-live="polite" hidden></div></form></div></section>
+
+<section id="gallery" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap"><div class="eyebrow" data-t="gEye"></div><h2 data-t="gH"></h2><div id="gal"></div></div></section>
+
+<footer><div class="wrap"><h2 data-t="fH"></h2><p data-t="fLoc"></p><p data-t="fMsg"></p><details style="margin-top:18px;font-size:13px"><summary data-t="phCred" style="cursor:pointer"></summary><div id="creds"></div></details></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt"><div id="dbody"></div></dialog>
 
@@ -206,6 +224,10 @@ vOld:"سبق التصويت من هذا الجهاز. اكتب الاسم وال
 eName:"يرجى كتابة اسمك الكامل.",eId:"يرجى كتابة رقمك الجامعي (أرقام فقط).",eOpt:"يرجى اختيار فرصة واحدة.",eFix:"يرجى تصحيح الحقول المظلّلة.",eClosed:"التصويت لم يُفتح بعد، لذلك لم يُرسَل صوتك.",eNet:"لم نتمكن من تأكيد صوتك. تحقّق من اتصالك بالإنترنت واضغط الزر مرة أخرى، ولن يُحسب صوتك مرتين.",
 fH:"نادي اللغة الإنجليزية – الرحلات الجامعية 2027",fLoc:"الرياض، المملكة العربية السعودية · يناير 2027",fMsg:"شكرًا لاطّلاعكم على هذه المقترحات. نتطلع إلى العمل مع الجامعة لتحويلها إلى تجارب منظّمة وهادفة لطلابنا.",
 cat:{intl:"فعاليات دولية",prof:"تطوير مهني",cult:"تجارب ثقافية",edu:"تجارب تعليمية",work:"ورش عمل",team:"بناء الفريق"}}};
+Object.assign(T.en,{"shAsk": "Tell your friends to vote:", "shWa": "Share on WhatsApp", "shCopy": "Copy link", "shDone": "Link copied", "shMsg": "Help choose the English Club's January trip! Vote for your favourite here: {u}", "shTrip": "Look at this English Club trip idea: {t}. See it and vote here: {u}", "sgEye": "Your ideas", "sgH": "Suggest a trip", "sgP": "Know a great place that is not on the list? Send it to the English Club. Your suggestion goes only to the organizers.", "sgPlace": "Place or activity", "sgName": "Your name (optional)", "sgWhy": "Why would it be a good trip? (optional)", "sgSend": "Send suggestion", "sgSending": "Sending…", "sgOk": "Thank you! Your suggestion was sent to the English Club.", "sgFull": "The suggestion list is full for now. Please tell an English Club organizer.", "sgErr": "Your suggestion could not be confirmed. Check your internet connection and try again.", "sgNeed": "Please write the place or activity.", "gEye": "After the trip", "gH": "Student moments", "gNone": "Our first trip is still ahead. Photos and quotes from students will appear here afterwards.", "phIll": "Illustration", "phBy": "Photo: ", "phCred": "Photo credits"});
+Object.assign(T.ar,{"shAsk": "ادعُ أصدقاءك للتصويت:", "shWa": "مشاركة عبر واتساب", "shCopy": "نسخ الرابط", "shDone": "تم نسخ الرابط", "shMsg": "ساعدنا في اختيار رحلة نادي اللغة الإنجليزية لشهر يناير! صوّت لرحلتك المفضّلة هنا: {u}", "shTrip": "شاهد فكرة رحلة نادي اللغة الإنجليزية: {t}. التفاصيل والتصويت هنا: {u}", "sgEye": "أفكاركم", "sgH": "اقترح رحلة", "sgP": "هل تعرف مكانًا رائعًا غير موجود في القائمة؟ أرسله إلى نادي اللغة الإنجليزية. يصل اقتراحك إلى المنظّمين فقط.", "sgPlace": "المكان أو النشاط", "sgName": "اسمك (اختياري)", "sgWhy": "لماذا ستكون رحلة جيدة؟ (اختياري)", "sgSend": "إرسال الاقتراح", "sgSending": "جارٍ الإرسال…", "sgOk": "شكرًا! تم إرسال اقتراحك إلى نادي اللغة الإنجليزية.", "sgFull": "قائمة الاقتراحات ممتلئة حاليًا. يرجى إخبار أحد منظّمي النادي.", "sgErr": "لم نتمكن من تأكيد إرسال اقتراحك. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.", "sgNeed": "يرجى كتابة المكان أو النشاط.", "gEye": "بعد الرحلة", "gH": "لحظات الطلاب", "gNone": "رحلتنا الأولى لم تبدأ بعد. ستظهر هنا صور الطلاب وكلماتهم بعد الرحلة.", "phIll": "صورة توضيحية", "phBy": "الصورة: ", "phCred": "مصادر الصور"});
+/* Card photos. A link in the sheet's "Trip photos" tab replaces the one here. */
+var PH={"tuwaiq": {"s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/%D8%B4%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D8%A9_(%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6_2012)_01.JPG/960px-%D8%B4%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D8%A9_(%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6_2012)_01.JPG", "p": "https://commons.wikimedia.org/wiki/File:%D8%B4%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D8%A9_%28%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6_2012%29_01.JPG", "by": "haitham alfalah", "l": "CC BY 3.0", "lu": "https://creativecommons.org/licenses/by/3.0/", "en": "Tahlia Street, Riyadh, in 2012", "ar": "شارع التحلية بالرياض عام 2012", "i": 0}, "fmf": {"s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Native_gold_and_mineral_specimens_on_display_(2010).jpg/960px-Native_gold_and_mineral_specimens_on_display_(2010).jpg", "p": "https://commons.wikimedia.org/wiki/File:Native_gold_and_mineral_specimens_on_display_%282010%29.jpg", "by": "Salwa Farwaneh Dameh", "l": "CC0", "lu": "https://creativecommons.org/publicdomain/zero/1.0/", "en": "Illustration: gold and minerals on display, not this forum", "ar": "صورة توضيحية: معادن وذهب في معرض، وليست من هذا المنتدى", "i": 1}, "formamun": {"s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/DC-SCIMUN.jpg/960px-DC-SCIMUN.jpg", "p": "https://commons.wikimedia.org/wiki/File:DC-SCIMUN.jpg", "by": "Scimun", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "en": "Illustration: delegates at another Model UN conference", "ar": "صورة توضيحية: مندوبون في مؤتمر آخر لنموذج الأمم المتحدة", "i": 1}, "cot": {"s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/At-Turaif_District_in_ad-Dir%27iyah_(12).jpg/960px-At-Turaif_District_in_ad-Dir%27iyah_(12).jpg", "p": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_%2812%29.jpg", "by": "Radosław Botev", "l": "CC BY 3.0 PL", "lu": "https://creativecommons.org/licenses/by/3.0/pl/", "en": "At-Turaif in Diriyah, the town where JAX District is", "ar": "حي الطريف في الدرعية، حيث يقع حي جاكس", "i": 1}, "gee": {"s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/University_of_Bridgeport_Booth_-_EducationUSA_Fair_-_Kolkata_2014-09-27_8183.JPG/960px-University_of_Bridgeport_Booth_-_EducationUSA_Fair_-_Kolkata_2014-09-27_8183.JPG", "p": "https://commons.wikimedia.org/wiki/File:University_of_Bridgeport_Booth_-_EducationUSA_Fair_-_Kolkata_2014-09-27_8183.JPG", "by": "Biswarup Ganguly", "l": "CC BY 3.0", "lu": "https://creativecommons.org/licenses/by/3.0/", "en": "Illustration: students at another education fair (Kolkata, 2014)", "ar": "صورة توضيحية: طلاب في معرض تعليمي آخر (كولكاتا، 2014)", "i": 1}, "misk": {"s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Exhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_03.jpg/960px-Exhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_03.jpg", "p": "https://commons.wikimedia.org/wiki/File:Exhibition_views_with_visitors_%E2%80%93_ART_FUSION_BASEL_2022_03.jpg", "by": "HonysTorresArt", "l": "CC BY 4.0", "lu": "https://creativecommons.org/licenses/by/4.0/", "en": "Illustration: visitors at another art exhibition (Basel, 2022)", "ar": "صورة توضيحية: زوار معرض فني آخر (بازل، 2022)", "i": 1}, "science": {"s": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Manitoba_Museum_Science_Gallery_2022.jpg/960px-Manitoba_Museum_Science_Gallery_2022.jpg", "p": "https://commons.wikimedia.org/wiki/File:Manitoba_Museum_Science_Gallery_2022.jpg", "by": "TMMCommunications", "l": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "en": "Illustration: a hands-on science gallery at another museum (Manitoba)", "ar": "صورة توضيحية: قاعة علوم تفاعلية في متحف آخر (مانيتوبا)", "i": 1}};
 var CATS=["intl","prof","cult","edu","work","team"];
 var D=[
 {id:"tuwaiq",c:["cult","intl","work"],g:"#7a4e3a,#c9a04a",m:[140,230],q:"Tahlia Street, Riyadh",
@@ -255,7 +277,7 @@ var thr=$("#thr");thr.innerHTML="";t.th.forEach(function(h){thr.appendChild(el("
 
 function mkChips(box,cb,get){box.innerHTML="";["all"].concat(CATS).forEach(function(c){var b=el("button",{"class":"chip",type:"button","aria-pressed":get()===c?"true":"false"},c==="all"?L().all:catName(c));b.onclick=function(){cb(c);mkChips(box,cb,get)};box.appendChild(b)})}
 function match(o,c,s){var okc=c==="all"||o.c.indexOf(c)>-1;var a=o.en,b=o.ar;var txt=[a.n,a.loc,a.d,a.w,a.a,b.n,b.loc,b.d,b.w,b.a].concat(o.c.map(function(k){return T.en.cat[k]+" "+T.ar.cat[k]})).join(" ").toLowerCase();return okc&&(!s||txt.indexOf(s)>-1)}
-function art(o){var e=el("div",{"class":"art",style:"background:linear-gradient(135deg,"+o.g.split(",")[0]+","+o.g.split(",")[1]+")","aria-hidden":"true"});e.appendChild(el("span",{"class":"n"},String(o.k).padStart(2,"0")));e.appendChild(el("em",{},catName(o.c[0])));return e}
+function art(o){var e=el("div",{"class":"art",style:"background:linear-gradient(135deg,"+o.g.split(",")[0]+","+o.g.split(",")[1]+")","aria-hidden":"true"});e.appendChild(el("span",{"class":"n"},String(o.k).padStart(2,"0")));e.appendChild(el("em",{},catName(o.c[0])));var p=PH[o.id];if(p){var im=el("img",{"class":"ph",alt:"",loading:"lazy",decoding:"async",referrerpolicy:"no-referrer"});im.onerror=function(){im.remove();e.classList.remove("hasph")};im.src=p.s;e.classList.add("hasph");e.insertBefore(im,e.firstChild);if(p.i)e.querySelector("em").textContent=catName(o.c[0])+" · "+L().phIll}return e}
 function labeled(lbl,txt){var p=el("p");p.appendChild(el("span",{"class":"lbl"},lbl));p.appendChild(el("br"));p.appendChild(document.createTextNode(txt));return p}
 function render(){var t=L(),g=$("#grid");g.innerHTML="";var l=D.filter(function(o){return match(o,sel,term)});$("#count").textContent=fmt(t.shown,{a:l.length,b:D.length});
 if(!l.length){g.appendChild(el("div",{"class":"none"},t.noMatch));return}
@@ -267,12 +289,15 @@ var bt=el("button",{"class":"btn sm",type:"button"},t.details);bt.onclick=functi
 function gm(o){return"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(o.tbcv?"Riyadh, Saudi Arabia":o.q)}
 function am(o){return"https://maps.apple.com/?daddr="+encodeURIComponent(o.tbcv?"Riyadh, Saudi Arabia":o.q)}
 function mapSrc(o){var ok=o&&!o.tbcv;return"https://maps.google.com/maps?q="+encodeURIComponent(ok?o.q:"Riyadh, Saudi Arabia")+"&hl="+(LANG==="ar"?"ar":"en")+"&z="+(ok?15:11)+"&output=embed"}
+function credit(id){var p=PH[id],c=el("p",{"class":"pcap"}),cap=p[LANG]||"";c.appendChild(document.createTextNode((cap?cap+". ":"")+(p.by?L().phBy:"")));if(p.p){c.appendChild(el("a",{href:p.p,target:"_blank",rel:"noopener"},p.by));c.appendChild(document.createTextNode(", "));c.appendChild(el("a",{href:p.lu,target:"_blank",rel:"noopener"},p.l))}else if(p.by)c.appendChild(document.createTextNode(p.by));return c}
+function siteUrl(h){return location.origin+location.pathname+(h||"")}
+function waLink(m){return"https://wa.me/?text="+encodeURIComponent(m)}
 function openD(o){var t=L(),x=X(o),d=$("#dlg"),b=$("#dbody");b.innerHTML="";var a=art(o);var cl=el("button",{"class":"x",type:"button","aria-label":t.close},"×");cl.onclick=function(){d.close()};a.appendChild(cl);b.appendChild(a);
-var w=el("div",{"class":"dlg"});w.appendChild(el("h3",{id:"dt"},x.n));w.appendChild(el("div",{"class":"meta"},o.c.map(catName).join(" · ")));
+var w=el("div",{"class":"dlg"});w.appendChild(el("h3",{id:"dt"},x.n));if(PH[o.id])w.appendChild(credit(o.id));w.appendChild(el("div",{"class":"meta"},o.c.map(catName).join(" · ")));
 var dl=el("dl");[[t.dLoc,x.loc],[t.dDate,x.when],[t.dAbout,x.d],[t.dVal,x.w],[t.dAct,x.a]].forEach(function(r){dl.appendChild(el("dt",{},r[0]));dl.appendChild(el("dd",{},r[1]))});
 w.appendChild(dl);var tc=el("div",{"class":"tc"});tc.appendChild(el("b",{},t.tbcL));tc.appendChild(document.createTextNode(x.t.join(LANG==="ar"?"، ":", ")+"."));w.appendChild(tc);
 var r=el("div",{"class":"btns",style:"margin-top:18px"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirs));r.appendChild(el("a",{"class":"btn sm sec",href:am(o),target:"_blank",rel:"noopener"},t.appleS));
-var vb=el("a",{"class":"btn sm sec",href:"#vote"},t.voteThis);vb.onclick=function(e){e.preventDefault();d.close();pickVote(o.id)};r.appendChild(vb);
+var vb=el("a",{"class":"btn sm sec",href:"#vote"},t.voteThis);vb.onclick=function(e){e.preventDefault();d.close();pickVote(o.id)};r.appendChild(vb);r.appendChild(el("a",{"class":"btn sm wa",href:waLink(fmt(t.shTrip,{t:x.n,u:siteUrl("#vote")})),target:"_blank",rel:"noopener"},t.shWa));
 w.appendChild(r);b.appendChild(w);d.showModal()}
 $("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 $("#q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();render()});
@@ -342,10 +367,28 @@ if(a.status==="saved"||a.status==="changed"||a.status==="already"){rec.choice=a.
 else if(a.status==="taken"){delete VS.all[u];if(VS.me===u)VS.me=null;vsave();vmode="new";drawVote();vmsg("err","vTaken")}
 else vmsg("err","eNet")}).catch(function(){vmsg("err","eNet")}).then(function(){btn.disabled=false;$("#vcancel").disabled=false;drawVote()})});
 
+/* ===== SHARE, SUGGESTIONS, GALLERY ===== */
+var GAL=[],sbusy=false;
+function smsg(cls,key){var r=$("#sres");r.dataset.k=key||"";r.hidden=!key;r.className="vmsg "+cls;r.textContent=key?L()[key]:""}
+function extras(){var t=L();$("#wa").href=waLink(fmt(t.shMsg,{u:siteUrl("#vote")}));$("#cplink").textContent=t.shCopy;$("#ssend").textContent=sbusy?t.sgSending:t.sgSend;$("#esplace").textContent="";
+var k=$("#sres").dataset.k;if(k)$("#sres").textContent=t[k];
+var cr=$("#creds");cr.innerHTML="";D.forEach(function(o){if(PH[o.id]&&PH[o.id].by){var p=credit(o.id);p.style.color="inherit";cr.appendChild(p)}});
+var g=$("#gal");g.innerHTML="";g.className=GAL.length?"gal":"";if(!GAL.length){g.appendChild(el("div",{"class":"gempty"},t.gNone));return}
+GAL.forEach(function(m){var f=el("figure"),cap=(LANG==="ar"?m.ar||m.en:m.en||m.ar)||"";if(m.src){var im=el("img",{alt:cap||m.trip,loading:"lazy",referrerpolicy:"no-referrer"});im.onerror=function(){im.remove()};im.src=m.src;f.appendChild(im)}
+var c=el("figcaption");if(m.quote)c.appendChild(el("blockquote",{dir:"auto"},"“"+m.quote+"”"));if(cap)c.appendChild(el("p",{dir:"auto"},cap));var by=[m.name,m.trip].filter(Boolean).join(" · ");if(by)c.appendChild(el("p",{"class":"meta",dir:"auto"},by));f.appendChild(c);g.appendChild(f)})}
+$("#cplink").onclick=function(){var b=this,u=siteUrl("#vote");function ok(){b.textContent=L().shDone;setTimeout(function(){b.textContent=L().shCopy},2000)}
+if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){window.prompt(L().shCopy,u)});else window.prompt(L().shCopy,u)};
+$("#sform").addEventListener("submit",function(e){e.preventDefault();if(sbusy)return;var p=$("#splace").value.trim();$("#esplace").textContent=p.length<3?L().sgNeed:"";if(p.length<3){smsg("","");$("#splace").focus();return}
+sbusy=true;$("#ssend").disabled=true;$("#ssend").textContent=L().sgSending;smsg("","");
+api({action:"suggest",place:p,why:$("#swhy").value.trim(),name:$("#sname").value.trim()}).then(function(a){if(a.status==="saved"){$("#sform").reset();smsg("ok","sgOk")}else smsg("err",a.status==="full"?"sgFull":"sgErr")}).catch(function(){smsg("err","sgErr")}).then(function(){sbusy=false;$("#ssend").disabled=false;$("#ssend").textContent=L().sgSend})});
+/* Photos and gallery entries the club adds in the Google Sheet. */
+function loadSite(){if(!FORM_READY)return;fetch(VOTE_API).then(function(r){return r.json()}).then(function(a){var ch=false;for(var n in a.photos||{}){var id=vid4(n);if(id&&/^https:/.test(a.photos[n].src)){PH[id]={s:a.photos[n].src,by:a.photos[n].credit};ch=true}}
+GAL=(a.gallery||[]).map(function(m){if(!/^https:/.test(m.src||""))m.src="";return m});if(ch)render();extras()}).catch(function(){})}
+
 function renderAll(){applyStatic();mkChips($("#chips"),function(c){sel=c;render()},function(){return sel});mkChips($("#mchips"),function(c){ms=c;drawMap()},function(){return ms});
-render();drawMap();pop(popId?D.filter(function(o){return o.id===popId})[0]:null);table();buildVote();["ename","eid","eopt"].forEach(function(k){$("#"+k).textContent=""})}
+render();drawMap();pop(popId?D.filter(function(o){return o.id===popId})[0]:null);table();buildVote();extras();["ename","eid","eopt"].forEach(function(k){$("#"+k).textContent=""})}
 $("#lang").onclick=function(){LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("ec2027-lang",LANG)}catch(e){}var d=$("#dlg");if(d.open)d.close();renderAll()};
-renderAll();syncVote();
+renderAll();syncVote();loadSite();
 </script>
 </body>
 </html>
