@@ -70,6 +70,9 @@ label{font-size:13px;font-weight:600;display:grid;gap:4px}input,select,textarea{
 .opt{position:relative;display:block}.opt input{position:absolute;opacity:0;width:1px;height:1px}.opt span{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14.5px;font-weight:500;transition:all .2s}
 .opt span small{display:block;color:var(--mut);font-size:12px;font-weight:400}.opt input:checked+span{border-color:var(--acc);background:#fbf3e2;box-shadow:0 0 0 2px var(--acc)}.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
 .vmsg{border-radius:10px;padding:12px 14px;font-size:14.5px}.vmsg.ok{background:#dcefe6;color:#1d5a40}.vmsg.err{background:#f8e1dc;color:#8a2a1a}.vmsg.info{background:#fbf3e2;color:#7a4e12}
+[hidden]{display:none!important}
+.vcard{background:#fff;color:var(--ink);border-radius:18px;padding:24px;margin-top:26px;display:grid;gap:14px}.vcard h3{font-size:24px}.vcard p{margin:0}.vcard .btn.sec,.vform .btn.sec{background:#fff}
+.linkb{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;color:var(--mut);text-decoration:underline;cursor:pointer;justify-self:start}input[readonly]{background:#f1eee7;color:var(--mut)}
 .err-t{color:#8a2a1a;font-size:12.5px;font-weight:500}
 footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px))}footer p{opacity:.8;max-width:620px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}.sr{position:absolute;inset-inline-start:-9999px}
@@ -131,6 +134,10 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <section id="vote" class="vote"><div class="wrap">
 <div class="eyebrow" data-t="vEye"></div><h2 data-t="vH"></h2>
 <p class="lead" data-t="vP"></p>
+<div id="vcard" class="vcard" role="status" aria-live="polite" tabindex="-1" hidden>
+<h3 id="vcT"></h3><p id="vcP"></p>
+<div class="btns"><button class="btn" id="vchange" type="button" data-t="vChange"></button></div>
+<button class="linkb" id="vother" type="button" data-t="vOther"></button></div>
 <form id="vform" class="vform" novalidate>
 <div id="vstate" class="vmsg info" role="status" hidden></div>
 <div class="vrow">
@@ -139,7 +146,7 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 </div>
 <fieldset class="opts" id="vopts"><legend data-t="vChoice"></legend></fieldset><span class="err-t" id="eopt"></span>
 <p class="meta" style="margin:0" data-t="vPriv"></p>
-<div><button class="btn" id="vsend" type="submit" data-t="vSend"></button></div>
+<div class="btns"><button class="btn" id="vsend" type="submit"></button><button class="btn sec" id="vcancel" type="button" data-t="vCancel" hidden></button></div>
 <div id="vres" class="vmsg" role="status" aria-live="polite" hidden></div>
 </form></div></section>
 
@@ -167,10 +174,11 @@ wEye:"Official proposal",wH:"Why These Field Trips Matter",exB:"Executive summar
 obj:["Improving English communication outside the classroom","Developing public speaking and presentation skills","Building confidence in real-world conversations","Encouraging teamwork and collaboration","Increasing cultural awareness and international exposure","Developing professional networking skills","Connecting classroom learning with practical experiences"],
 tEye:"Booking and inquiry tracker",tH:"Track every conversation",tLimB:"Limitations:",tLim:"this is a demo tracker. Entries are saved only in this browser’s local storage (if the browser allows it), are not shared between devices or people, and nothing here sends emails or makes bookings. Contacts must be entered by the club once verified.",tReset:"Clear all tracker entries",
 st:["Not contacted","Inquiry sent","Awaiting response","Group availability confirmed","Booking confirmed","Unavailable"],fStatus:"Status",fl:["Organization contact person","Email","Phone","Estimated cost","Group capacity","Available dates"],fNotes:"Additional notes",save:"Save entry",saved:"Saved in this browser only. Nothing was sent.",
-vEye:"Student vote",vH:"Which trip would you enjoy most?",vP:"Help the English Club decide. Enter your name and university ID, then choose the one opportunity you think would be the most enjoyable. One vote per student.",
-vName:"Full name",vId:"University ID",vChoice:"Your choice",vPriv:"Your name and university ID are sent only to the English Club organizers, to count votes and remove duplicates. They are not shown on this website.",vSend:"Submit my vote",vSending:"Sending…",
-vClosed:"Voting is not open yet. The organizers have not connected the vote to their results sheet, so votes cannot be submitted.",vDone:"A vote has already been sent from this device. If someone else is using it, they can still vote; duplicate IDs are removed when votes are counted.",
-eName:"Please enter your full name.",eId:"Please enter your university ID (numbers only).",eOpt:"Please choose one opportunity.",eFix:"Please fix the highlighted fields.",eClosed:"Voting is not open yet, so your vote was not sent.",ok:"Thank you, {n}. Your vote for {c} was sent.",eNet:"Your vote could not be sent. Check your internet connection and try again.",
+vEye:"Student vote",vH:"Which trip would you enjoy most?",vP:"Help the English Club decide. Enter your name and university ID, then choose the one opportunity you think would be the most enjoyable. One vote per student. You can come back and change it.",
+vName:"Full name",vId:"University ID",vChoice:"Your choice",vPriv:"Your name and university ID are sent only to the English Club organizers, to count votes and remove duplicates. They are not shown to other visitors. This device remembers your vote so that you can change it.",vSend:"Submit my vote",vSending:"Sending…",
+vClosed:"Voting is not open yet. The organizers have not connected the vote to their results sheet, so votes cannot be submitted.",vHad:"You have already voted for {c}",vWhen:"Voted on {d}. If you want to change your vote, press Change.",vSaved:"Thank you! You voted for {c}",vChanged:"Your vote is now for {c}",vChgWhen:"Changed on {d}. You can change it again if you need to.",vChange:"Change my vote",vOther:"Not you? Vote as another student",vSave:"Save my new vote",vCancel:"Keep my vote",
+vOld:"You voted from this device before. Enter the same name and ID to see your vote or change it.",vTaken:"This university ID has already voted, from another device or under a different name. Use the same device and full name, or ask the English Club for help.",vSame:"That is already your vote. Choose a different trip, or press Keep my vote.",
+eName:"Please enter your full name.",eId:"Please enter your university ID (numbers only).",eOpt:"Please choose one opportunity.",eFix:"Please fix the highlighted fields.",eClosed:"Voting is not open yet, so your vote was not sent.",eNet:"We could not confirm your vote. Check your internet connection and press the button again. It will not be counted twice.",
 fH:"English Club – University Field Trips 2027",fLoc:"Riyadh, Saudi Arabia · January 2027",fMsg:"Thank you for considering these proposals. We look forward to working with the university to turn them into well-organized, meaningful experiences for our students.",
 cat:{intl:"International Events",prof:"Professional Development",cult:"Cultural Experiences",edu:"Educational Experiences",work:"Workshops",team:"Team Building"}},
 ar:{skip:"انتقل إلى الفرص",nOpps:"الفرص",nMap:"الخريطة",nCompare:"المقارنة",nPlan:"البرنامج",nWhy:"لماذا تهمّ",nTrack:"المتابعة",nVote:"التصويت",lang:"English",
@@ -191,10 +199,11 @@ wEye:"المقترح الرسمي",wH:"لماذا تهمّ هذه الرحلات
 obj:["تحسين التواصل بالإنجليزية خارج الفصل","تطوير مهارات التحدث أمام الجمهور والعرض","بناء الثقة في المحادثات الواقعية","تشجيع العمل الجماعي والتعاون","زيادة الوعي الثقافي والانفتاح الدولي","تطوير مهارات بناء العلاقات المهنية","ربط التعلّم في الفصل بالتجارب العملية"],
 tEye:"متابعة الحجوزات والاستفسارات",tH:"تابِع كل تواصل",tLimB:"حدود هذه الأداة:",tLim:"هذه أداة متابعة تجريبية. البيانات تُحفظ فقط في هذا المتصفح (إن سمح بذلك)، ولا تُشارك بين الأجهزة أو الأشخاص، ولا ترسل أي بريد ولا تُجري أي حجز. يُدخل النادي بيانات التواصل بعد التحقق منها.",tReset:"مسح كل بيانات المتابعة",
 st:["لم يتم التواصل","تم إرسال استفسار","بانتظار الرد","تم تأكيد توفّر المجموعة","تم تأكيد الحجز","غير متاح"],fStatus:"الحالة",fl:["مسؤول التواصل في الجهة","البريد الإلكتروني","الهاتف","التكلفة التقديرية","سعة المجموعة","التواريخ المتاحة"],fNotes:"ملاحظات إضافية",save:"حفظ",saved:"حُفظت في هذا المتصفح فقط. لم يُرسَل أي شيء.",
-vEye:"تصويت الطلاب",vH:"أي رحلة ستستمتع بها أكثر؟",vP:"ساعد نادي اللغة الإنجليزية في اتخاذ القرار. اكتب اسمك ورقمك الجامعي، ثم اختر الفرصة التي تعتقد أنها الأكثر متعة. صوت واحد لكل طالب.",
-vName:"الاسم الكامل",vId:"الرقم الجامعي",vChoice:"اختيارك",vPriv:"يُرسَل اسمك ورقمك الجامعي إلى منظّمي نادي اللغة الإنجليزية فقط، لعدّ الأصوات وحذف المكرّر، ولا يظهران على هذا الموقع.",vSend:"إرسال صوتي",vSending:"جارٍ الإرسال…",
-vClosed:"التصويت لم يُفتح بعد. لم يربط المنظّمون التصويت بجدول النتائج، لذلك لا يمكن إرسال الأصوات.",vDone:"تم إرسال صوت من هذا الجهاز من قبل. إذا كان شخص آخر يستخدمه فيمكنه التصويت أيضًا، وتُحذف الأرقام الجامعية المكرّرة عند عدّ الأصوات.",
-eName:"يرجى كتابة اسمك الكامل.",eId:"يرجى كتابة رقمك الجامعي (أرقام فقط).",eOpt:"يرجى اختيار فرصة واحدة.",eFix:"يرجى تصحيح الحقول المظلّلة.",eClosed:"التصويت لم يُفتح بعد، لذلك لم يُرسَل صوتك.",ok:"شكرًا يا {n}. تم إرسال صوتك لـ {c}.",eNet:"تعذّر إرسال صوتك. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.",
+vEye:"تصويت الطلاب",vH:"أي رحلة ستستمتع بها أكثر؟",vP:"ساعد نادي اللغة الإنجليزية في اتخاذ القرار. اكتب اسمك ورقمك الجامعي، ثم اختر الفرصة التي تعتقد أنها الأكثر متعة. صوت واحد لكل طالب، ويمكنك العودة لتغييره.",
+vName:"الاسم الكامل",vId:"الرقم الجامعي",vChoice:"اختيارك",vPriv:"يُرسَل اسمك ورقمك الجامعي إلى منظّمي نادي اللغة الإنجليزية فقط، لعدّ الأصوات وحذف المكرّر، ولا يظهران لزوار الموقع الآخرين. يتذكّر هذا الجهاز صوتك لتتمكن من تغييره.",vSend:"إرسال صوتي",vSending:"جارٍ الإرسال…",
+vClosed:"التصويت لم يُفتح بعد. لم يربط المنظّمون التصويت بجدول النتائج، لذلك لا يمكن إرسال الأصوات.",vHad:"لقد صوّتّ من قبل لـ {c}",vWhen:"تم التصويت في {d}. إذا أردت تغيير صوتك فاضغط «تغيير صوتي».",vSaved:"شكرًا! تم تسجيل صوتك لـ {c}",vChanged:"أصبح صوتك الآن لـ {c}",vChgWhen:"تم التغيير في {d}. يمكنك تغييره مرة أخرى عند الحاجة.",vChange:"تغيير صوتي",vOther:"لست أنت؟ صوّت كطالب آخر",vSave:"حفظ صوتي الجديد",vCancel:"الإبقاء على صوتي",
+vOld:"سبق التصويت من هذا الجهاز. اكتب الاسم والرقم الجامعي نفسيهما لعرض صوتك أو تغييره.",vTaken:"تم التصويت بهذا الرقم الجامعي من جهاز آخر أو باسم مختلف. استخدم الجهاز والاسم الكامل نفسيهما، أو اطلب المساعدة من نادي اللغة الإنجليزية.",vSame:"هذا هو صوتك الحالي. اختر رحلة أخرى أو اضغط «الإبقاء على صوتي».",
+eName:"يرجى كتابة اسمك الكامل.",eId:"يرجى كتابة رقمك الجامعي (أرقام فقط).",eOpt:"يرجى اختيار فرصة واحدة.",eFix:"يرجى تصحيح الحقول المظلّلة.",eClosed:"التصويت لم يُفتح بعد، لذلك لم يُرسَل صوتك.",eNet:"لم نتمكن من تأكيد صوتك. تحقّق من اتصالك بالإنترنت واضغط الزر مرة أخرى، ولن يُحسب صوتك مرتين.",
 fH:"نادي اللغة الإنجليزية – الرحلات الجامعية 2027",fLoc:"الرياض، المملكة العربية السعودية · يناير 2027",fMsg:"شكرًا لاطّلاعكم على هذه المقترحات. نتطلع إلى العمل مع الجامعة لتحويلها إلى تجارب منظّمة وهادفة لطلابنا.",
 cat:{intl:"فعاليات دولية",prof:"تطوير مهني",cult:"تجارب ثقافية",edu:"تجارب تعليمية",work:"ورش عمل",team:"بناء الفريق"}}};
 var CATS=["intl","prof","cult","edu","work","team"];
@@ -281,35 +290,62 @@ function table(){var t=L(),tb=$("#tb");tb.innerHTML="";D.forEach(function(o){var
 
 
 /* ===== STUDENT VOTE =====
-   Votes go to the club's Google Form. The choice values sent must match the form's options exactly. */
-var FORM={action:"https://docs.google.com/forms/d/e/1FAIpQLSexjqA6mY7xo5MDWlecJHXgeG8K9FkODa6serekElGVqjoQNg/formResponse",name:"entry.87424633",uid:"entry.782604250",choice:"entry.1200511810"};
+   Votes go to the script in the club's Google Sheet. Paste its web app link (ends in /exec) between the quotes.
+   The names in VOTE_NAMES must match the CHOICES list in that script exactly. */
+var VOTE_API="https://script.google.com/macros/s/AKfycbz5vVzb7AO_hnl4dkcI2JXfIJz7p55C3Da_5EX3x7bggT3_7E3tX-wzj0nL8g8yRigkKA/exec";
 var VOTE_NAMES={tuwaiq:"Tuwaiq Sculpture 2027",fmf:"Future Minerals Forum 2027",formamun:"FormaMUN Riyadh 2027",cot:"Culture on Tap - JAX District",gee:"Gulf Education Exhibition 2027",dialogue:"Dialogue Exhibition",misk:"Misk Art Institute",science:"King Salman Science Oasis",sensas:"SENSAS Riyadh"};
 var VOTE_AR={tuwaiq:"ملتقى طويق للنحت 2027",fmf:"Future Minerals Forum 2027",formamun:"FormaMUN الرياض 2027",cot:"Culture on Tap – حي جاكس",gee:"Gulf Education Exhibition 2027",dialogue:"معرض الحوار",misk:"معهد مسك للفنون",science:"واحة الملك سلمان للعلوم",sensas:"SENSAS الرياض"};
-var FORM_READY=!!(FORM.action&&FORM.name&&FORM.uid&&FORM.choice);
+var FORM_READY=/^https:/.test(VOTE_API);
+var VK="ec2027-votes",VS={me:null,all:{}},vmode="new",vfresh="";
+try{var vs0=JSON.parse(localStorage.getItem(VK)||"null");if(vs0&&vs0.all)VS=vs0}catch(e){}
+function vsave(){try{localStorage.setItem(VK,JSON.stringify(VS))}catch(e){}}
+function mine(){var m=VS.me&&VS.all[VS.me];return m&&m.choice?m:null}
+function vid4(name){for(var k in VOTE_NAMES)if(VOTE_NAMES[k]===name)return k;return null}
+function newCode(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function vdate(iso){return new Date(iso).toLocaleString(LANG==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Riyadh"})}
+function api(o){var c=new AbortController(),k=setTimeout(function(){c.abort()},40000);return fetch(VOTE_API,{method:"POST",body:JSON.stringify(o),signal:c.signal}).then(function(r){return r.json()}).finally(function(){clearTimeout(k)})}
+function vname(c){var k=vid4(c);return k?vlabel(k):c}
 function vlabel(id){return LANG==="ar"?VOTE_AR[id]:VOTE_NAMES[id]}
 function buildVote(){var t=L(),box=$("#vopts"),cur=(document.querySelector('#vopts input:checked')||{}).value;box.querySelectorAll(".opt").forEach(function(n){n.remove()});
 D.forEach(function(o){var l=el("label",{"class":"opt"});var i=el("input",{type:"radio",name:"choice",value:o.id});if(cur===o.id)i.checked=true;l.appendChild(i);var sp=el("span",{},vlabel(o.id));sp.appendChild(el("small",{},catName(o.c[0])));l.appendChild(sp);box.appendChild(l)});
 var st=$("#vstate");if(!FORM_READY){st.hidden=false;st.textContent=t.vClosed;$("#vsend").disabled=true;$("#vsend").style.opacity=".5"}
-var done=null;try{done=localStorage.getItem("ec2027-voted")}catch(e){}
-var r=$("#vres");if(done&&FORM_READY&&(r.hidden||r.dataset.k==="done")){r.hidden=false;r.className="vmsg info";r.dataset.k="done";r.textContent=t.vDone}}
-function pickVote(id){var i=document.querySelector('#vopts input[value="'+id+'"]');if(i)i.checked=true;$("#vote").scrollIntoView({behavior:"smooth"});setTimeout(function(){$("#vname").focus({preventScroll:true})},500)}
+drawVote()}
+function vmsg(cls,key){var r=$("#vres");r.dataset.k=key||"";r.hidden=!key;r.className="vmsg "+cls;r.textContent=key?L()[key]:""}
+function drawVote(){var t=L(),m=mine(),card=FORM_READY&&m&&vmode==="new";$("#vcard").hidden=!card;$("#vform").hidden=!!card;
+if(card){var f=vfresh,c=vname(m.choice);$("#vcT").textContent=fmt(f==="saved"?t.vSaved:f==="changed"?t.vChanged:t.vHad,{c:c});$("#vcP").textContent=fmt(f==="changed"?t.vChgWhen:t.vWhen,{d:vdate(m.at)})}
+var ed=vmode==="edit";$("#vname").readOnly=ed;$("#vid").readOnly=ed;$("#vcancel").hidden=!ed;$("#vsend").textContent=ed?t.vSave:t.vSend;
+var old=null;try{old=localStorage.getItem("ec2027-voted")}catch(e){}
+var r=$("#vres");if(FORM_READY&&!card&&vmode==="new"&&old&&!m&&r.hidden)vmsg("info","vOld");else if(r.dataset.k)r.textContent=t[r.dataset.k]}
+function setChoice(id){document.querySelectorAll("#vopts input").forEach(function(i){i.checked=i.value===id})}
+function editVote(){var m=mine();if(!m)return;vmode="edit";vfresh="";$("#vname").value=m.name;$("#vid").value=VS.me;setChoice(vid4(m.choice));vmsg("","");drawVote()}
+function showCard(){vmode="new";$("#vform").reset();vmsg("","");["ename","eid","eopt"].forEach(function(k){$("#"+k).textContent=""});drawVote();$("#vcard").focus({preventScroll:true})}
+$("#vchange").onclick=function(){editVote();var i=document.querySelector("#vopts input:checked");if(i)i.focus({preventScroll:true})};
+$("#vcancel").onclick=function(){vfresh="";showCard()};
+$("#vother").onclick=function(){VS.me=null;vsave();vmode="new";vfresh="";try{localStorage.removeItem("ec2027-voted")}catch(e){}$("#vform").reset();vmsg("","");drawVote();$("#vname").focus({preventScroll:true})};
+/* On opening the page, check the sheet: the vote may have been changed or removed there. */
+function syncVote(){var u=VS.me,m=mine();if(!FORM_READY||!m)return;var before=m.at;api({action:"status",uid:u,code:m.code}).then(function(a){var x=VS.all[u];if(vmode!=="new"||VS.me!==u||!x||x.at!==before)return;
+if(a.status==="voted"){x.choice=a.choice;x.at=a.at}else if(a.status==="none"){delete VS.all[u];VS.me=null}else return;vsave();drawVote()}).catch(function(){})}
+function pickVote(id){if(mine()&&FORM_READY)editVote();setChoice(id);$("#vote").scrollIntoView({behavior:"smooth"});setTimeout(function(){$(vmode==="edit"?"#vsend":"#vname").focus({preventScroll:true})},500)}
 $("#vform").addEventListener("submit",function(e){e.preventDefault();var t=L(),ok=true;
 var n=$("#vname").value.trim(),u=$("#vid").value.trim().replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-1632)}),c=document.querySelector('#vopts input:checked');
 $("#ename").textContent=n.length<3?t.eName:"";if(n.length<3)ok=false;
 var good=/^[0-9]{5,15}$/.test(u);$("#eid").textContent=good?"":t.eId;if(!good)ok=false;
 $("#eopt").textContent=c?"":t.eOpt;if(!c)ok=false;
-var r=$("#vres");r.dataset.k="";if(!ok){r.hidden=false;r.className="vmsg err";r.textContent=t.eFix;return}
-if(!FORM_READY){r.hidden=false;r.className="vmsg err";r.textContent=t.eClosed;return}
-var b=new URLSearchParams();b.append(FORM.name,n);b.append(FORM.uid,u);b.append(FORM.choice,VOTE_NAMES[c.value]);
-var btn=$("#vsend");btn.disabled=true;btn.textContent=t.vSending;
-fetch(FORM.action,{method:"POST",mode:"no-cors",body:b}).then(function(){r.hidden=false;r.className="vmsg ok";r.textContent=fmt(L().ok,{n:n.split(" ")[0],c:vlabel(c.value)});try{localStorage.setItem("ec2027-voted","1")}catch(e){}$("#vform").reset()})
-.catch(function(){r.hidden=false;r.className="vmsg err";r.textContent=L().eNet})
-.then(function(){btn.disabled=false;btn.textContent=L().vSend})});
+if(!ok){vmsg("err","eFix");return}
+if(!FORM_READY){vmsg("err","eClosed");return}
+u=u.replace(/^0+/,"");var ch=VOTE_NAMES[c.value],edit=vmode==="edit",m=mine();if(edit&&m&&m.choice===ch){vmsg("info","vSame");return}
+/* The code is saved before sending, so a lost reply can be retried without a second vote. */
+var rec=VS.all[u]||(VS.all[u]={code:newCode()});rec.name=n;vsave();
+var btn=$("#vsend");btn.disabled=true;$("#vcancel").disabled=true;btn.textContent=t.vSending;vmsg("","");
+api({action:"vote",uid:u,name:n,choice:ch,code:rec.code,change:edit}).then(function(a){
+if(a.status==="saved"||a.status==="changed"||a.status==="already"){rec.choice=a.choice;rec.at=a.at;VS.me=u;vsave();try{localStorage.removeItem("ec2027-voted")}catch(e){}vfresh=a.status==="already"?"":a.status;showCard()}
+else if(a.status==="taken"){delete VS.all[u];if(VS.me===u)VS.me=null;vsave();vmode="new";drawVote();vmsg("err","vTaken")}
+else vmsg("err","eNet")}).catch(function(){vmsg("err","eNet")}).then(function(){btn.disabled=false;$("#vcancel").disabled=false;drawVote()})});
 
 function renderAll(){applyStatic();mkChips($("#chips"),function(c){sel=c;render()},function(){return sel});mkChips($("#mchips"),function(c){ms=c;drawMap()},function(){return ms});
 render();drawMap();pop(popId?D.filter(function(o){return o.id===popId})[0]:null);table();buildVote();["ename","eid","eopt"].forEach(function(k){$("#"+k).textContent=""})}
-$("#lang").onclick=function(){LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("ec2027-lang",LANG)}catch(e){}var d=$("#dlg");if(d.open)d.close();var r=$("#vres");if(r.dataset.k!=="done")r.hidden=true;renderAll()};
-renderAll();
+$("#lang").onclick=function(){LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("ec2027-lang",LANG)}catch(e){}var d=$("#dlg");if(d.open)d.close();renderAll()};
+renderAll();syncVote();
 </script>
 </body>
 </html>
