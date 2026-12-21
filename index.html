@@ -60,10 +60,6 @@ dialog .art{height:120px}.dlg{padding:24px}.dlg h3{font-size:28px;margin-bottom:
 .node{cursor:pointer}.node:focus-visible circle,.node:hover circle{stroke:#fff;stroke-width:3}
 .pop{background:#fff;color:var(--ink);border-radius:16px;padding:20px;min-height:200px}.pop h3{font-size:22px}
 .note{font-size:13px;color:#ffffff99;margin-top:10px}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:24px}table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
-th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--navy);color:#fff;position:sticky;top:0;font-weight:600}tr:last-child td{border:0}
-.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}.blk{background:#ffffff0f;border:1px solid #ffffff22;border-radius:14px;padding:20px}
-.blk h3{font-size:20px;color:var(--acc);margin-bottom:6px}.blk.tbc h3{color:#fff}.blk ul{padding-inline-start:18px;margin:8px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:34px}@media(max-width:820px){.two{grid-template-columns:1fr}}
 .obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}.obj div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
 .exec{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:12px;padding:24px;margin-top:20px}
@@ -90,7 +86,7 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <body>
 <a class="sr" href="#opps" data-t="skip"></a>
 <nav aria-label="Main"><div class="wrap"><b>English Club · 2027</b><ul>
-<li><a href="#opps" data-t="nOpps"></a></li><li><a href="#map" data-t="nMap"></a></li><li><a href="#compare" data-t="nCompare"></a></li><li><a href="#plan" data-t="nPlan"></a></li><li><a href="#why" data-t="nWhy"></a></li><li><a href="#vote" data-t="nVote"></a></li></ul>
+<li><a href="#opps" data-t="nOpps"></a></li><li><a href="#map" data-t="nMap"></a></li><li><a href="#why" data-t="nWhy"></a></li><li><a href="#vote" data-t="nVote"></a></li></ul>
 <button class="lang" id="lang" type="button"></button></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -117,20 +113,6 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 <div id="mchips" class="chips" role="group" style="margin-top:20px"></div>
 <div class="mapbox"><div class="map"><iframe id="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><p class="note" style="padding:0 10px" data-t="mNote"></p></div>
 <div class="mside"><div id="mlist" class="mlist"></div><div id="pop" class="pop" aria-live="polite"></div></div></div>
-</div></section>
-
-<section id="compare"><div class="wrap"><div class="eyebrow" data-t="cEye"></div><h2 data-t="cH"></h2>
-<p class="lead" data-t="cP"></p>
-<div class="tw"><table><thead><tr id="thr"></tr></thead><tbody id="tb"></tbody></table></div></div></section>
-
-<section id="plan" class="dark"><div class="wrap"><div class="eyebrow" data-t="pEye"></div><h2 data-t="pH"></h2>
-<p class="lead" data-t="pP"></p>
-<div class="tl">
-<div class="blk"><h3 data-t="i1d"></h3><b>FormaMUN</b><p data-t="i1p"></p></div>
-<div class="blk"><h3 data-t="i2d"></h3><b>Culture on Tap, JAX District</b><p data-t="i2p"></p></div>
-<div class="blk"><h3 data-t="i3d"></h3><b>Future Minerals Forum</b><p data-t="i3p"></p></div>
-<div class="blk tbc"><h3 data-t="i4d"></h3><ul id="tbcl"></ul></div></div>
-<div class="blk" style="margin-top:18px"><h3 data-t="balH"></h3><p data-t="balP"></p></div>
 </div></section>
 
 <section id="why"><div class="wrap"><div class="eyebrow" data-t="wEye"></div><h2 data-t="wH"></h2>
@@ -177,7 +159,7 @@ footer{background:var(--navy);color:#fff;padding:56px 0 calc(40px + env(safe-are
 
 <script>
 var T={
-en:{skip:"Skip to opportunities",nOpps:"Opportunities",nMap:"Map",nCompare:"Compare",nPlan:"Itinerary",nWhy:"Why it matters",nTrack:"Tracker",nVote:"Vote",lang:"العربية",
+en:{skip:"Skip to opportunities",nOpps:"Opportunities",nMap:"Map",nWhy:"Why it matters",nTrack:"Tracker",nVote:"Vote",lang:"العربية",
 heroEye:"English Club · University Field Trips",heroH:"Explore Beyond the Classroom.",heroSub:"Discover a new way to learn, communicate, and connect through unforgettable experiences across Riyadh.",
 pJan:"January 2027",pStu:"20 students",pLoc:"Riyadh, Saudi Arabia",pBud:"Flexible budget",heroBtn:"Explore Opportunities",heroVote:"Vote for your favourite",
 introEye:"Introduction",introH:"Learning that happens out loud.",introP:"The English Club wants to take learning beyond the classroom. These proposed experiences put students in real situations that call for English: debating at a Model UN, questioning international speakers, solving challenges in teams, and reflecting on culture, creativity and science. Together they build communication, cultural exploration, international exposure, teamwork and professional confidence.",
@@ -186,11 +168,6 @@ search:"Search venues, skills, activities…",all:"All",shown:"{a} of {b} opport
 why:"Why it helps",act:"Suggested activity",avail:"Availability: To be confirmed",details:"View Details",
 dLoc:"Location",dDate:"Date / time",dAbout:"About",dVal:"English Club value",dAct:"Suggested activity",dBook:"Booking status",dBookV:"Not contacted (see tracker). Availability: To be confirmed",tbcL:"To be confirmed: ",dirs:"Open directions in Google Maps",dirsS:"Directions in Google Maps",voteThis:"Vote for this trip",toTrack:"Go to tracker",close:"Close details",
 mEye:"Interactive map",mH:"Where the opportunities are",mP:"Choose a venue to see its real location on Google Maps. Use the category filters to narrow the list.",mNote:"Map data from Google. Each location comes from Google’s search for the venue’s name; for venues not confirmed yet, the map shows Riyadh only.",mPick:"Select a venue",mPickP:"Choose a venue from the list to show it on the map.",appleS:"Apple Maps",mTbcv:"Venue not confirmed yet, so the map shows Riyadh only.",mFrame:"Google Maps",mRiyadh:"Riyadh (schematic)",
-cEye:"Compare Opportunities",cH:"Side by side",cP:"Descriptions come from the proposal brief. No ratings are given and no group capacity is assumed: every group-related item remains to be confirmed.",
-th:["Name","Category","Location","Date","Educational value","Interactive potential","Group suitability"],tbc:"To be confirmed",notC:"Not contacted",
-pEye:"Proposed itinerary",pH:"A suggested January 2027 schedule",pP:"Known dates are shown as published in the brief. Events that overlap are alternatives, not a plan to attend everything.",
-i1d:"7–9 January",i1p:"Student-led Model UN conference. Participation or observer access depends on eligibility.",i2d:"9 January · 7:00–7:45 PM",i2p:"Falls inside the FormaMUN window. Choose one or check session times before committing to both.",i3d:"12–14 January",i3p:"Professional-English and networking experience. Student access to be confirmed.",i4d:"Date to be confirmed",
-balH:"A balanced selection for 20 students",balP:"One suggestion, subject to confirmation: one professional or international experience (FormaMUN or Future Minerals Forum), one cultural evening (Culture on Tap), one team-building session (SENSAS), and one hands-on learning visit (Dialogue Exhibition or King Salman Science Oasis). Splitting the group into four teams of five keeps English practice active.",
 wEye:"Official proposal",wH:"Why These Field Trips Matter",exB:"Executive summary for the Admissions Department.",exP:"The English Club proposes a programme of up to nine field-trip opportunities in Riyadh in January 2027 for a group of 20 students, drawn from international forums, cultural institutions, creative workshops and team-based experiences. Each activity places students in authentic English-speaking situations and connects classroom learning to practical communication. All dates, access, costs and group arrangements are being confirmed with organizers, and no booking has yet been made.",
 obj:["Improving English communication outside the classroom","Developing public speaking and presentation skills","Building confidence in real-world conversations","Encouraging teamwork and collaboration","Increasing cultural awareness and international exposure","Developing professional networking skills","Connecting classroom learning with practical experiences"],
 tEye:"Booking and inquiry tracker",tH:"Track every conversation",tLimB:"Limitations:",tLim:"this is a demo tracker. Entries are saved only in this browser’s local storage (if the browser allows it), are not shared between devices or people, and nothing here sends emails or makes bookings. Contacts must be entered by the club once verified.",tReset:"Clear all tracker entries",
@@ -202,7 +179,7 @@ vOld:"You voted from this device before. Enter the same name and ID to see your 
 eName:"Please enter your full name.",eId:"Please enter your university ID (numbers only).",eOpt:"Please choose one opportunity.",eFix:"Please fix the highlighted fields.",eClosed:"Voting is not open yet, so your vote was not sent.",eNet:"We could not confirm your vote. Check your internet connection and press the button again. It will not be counted twice.",
 fH:"English Club – University Field Trips 2027",fLoc:"Riyadh, Saudi Arabia · January 2027",fMsg:"Thank you for considering these proposals. We look forward to working with the university to turn them into well-organized, meaningful experiences for our students.",
 cat:{intl:"International Events",prof:"Professional Development",cult:"Cultural Experiences",edu:"Educational Experiences",work:"Workshops",team:"Team Building"}},
-ar:{skip:"انتقل إلى الفرص",nOpps:"الفرص",nMap:"الخريطة",nCompare:"المقارنة",nPlan:"البرنامج",nWhy:"لماذا تهمّ",nTrack:"المتابعة",nVote:"التصويت",lang:"English",
+ar:{skip:"انتقل إلى الفرص",nOpps:"الفرص",nMap:"الخريطة",nWhy:"لماذا تهمّ",nTrack:"المتابعة",nVote:"التصويت",lang:"English",
 heroEye:"نادي اللغة الإنجليزية · رحلات جامعية",heroH:"اكتشف ما وراء الفصل.",heroSub:"طريقة جديدة للتعلّم والتواصل وبناء العلاقات من خلال تجارب لا تُنسى في أنحاء الرياض.",
 pJan:"يناير 2027",pStu:"20 طالبًا",pLoc:"الرياض، المملكة العربية السعودية",pBud:"ميزانية مرنة",heroBtn:"استكشف الفرص",heroVote:"صوّت لرحلتك المفضّلة",
 introEye:"مقدمة",introH:"تعلّم يُمارَس بصوت عالٍ.",introP:"يسعى نادي اللغة الإنجليزية إلى أخذ التعلّم إلى ما وراء الفصل الدراسي. تضع هذه التجارب المقترحة الطلاب في مواقف حقيقية تتطلب استخدام الإنجليزية: المناظرة في نموذج الأمم المتحدة، وطرح الأسئلة على متحدثين دوليين، وحل التحديات ضمن فرق، والتأمل في الثقافة والإبداع والعلوم. وتبني هذه التجارب مجتمعةً مهارات التواصل والاستكشاف الثقافي والانفتاح الدولي والعمل الجماعي والثقة المهنية.",
@@ -211,11 +188,6 @@ search:"ابحث عن مكان أو مهارة أو نشاط…",all:"الكل",
 why:"لماذا هي مفيدة",act:"النشاط المقترح",avail:"التوفّر: لم يُؤكَّد بعد",details:"عرض التفاصيل",
 dLoc:"الموقع",dDate:"التاريخ / الوقت",dAbout:"نبذة",dVal:"الفائدة لنادي اللغة الإنجليزية",dAct:"النشاط المقترح",dBook:"حالة الحجز",dBookV:"لم يتم التواصل (انظر قسم المتابعة). التوفّر: لم يُؤكَّد بعد",tbcL:"لم يُؤكَّد بعد: ",dirs:"فتح الاتجاهات في خرائط Google",dirsS:"الاتجاهات في خرائط Google",voteThis:"صوّت لهذه الرحلة",toTrack:"الذهاب إلى المتابعة",close:"إغلاق التفاصيل",
 mEye:"خريطة تفاعلية",mH:"أين تقع الفرص",mP:"اختر مكانًا لترى موقعه الحقيقي على خرائط Google، واستخدم مرشّحات التصنيف لتصفية القائمة.",mNote:"بيانات الخريطة من Google. يُحدَّد كل موقع ببحث Google عن اسم المكان، وللأماكن التي لم تُؤكَّد بعد تعرض الخريطة مدينة الرياض فقط.",mPick:"اختر مكانًا",mPickP:"اختر مكانًا من القائمة لعرضه على الخريطة.",appleS:"خرائط Apple",mTbcv:"المكان لم يُؤكَّد بعد، لذلك تعرض الخريطة مدينة الرياض فقط.",mFrame:"خرائط Google",mRiyadh:"الرياض (رسم توضيحي)",
-cEye:"مقارنة الفرص",cH:"جنبًا إلى جنب",cP:"الأوصاف مأخوذة من ملخص المقترح. لا توجد تقييمات، ولم نفترض أي سعة للمجموعات: كل ما يتعلق بالمجموعة لم يُؤكَّد بعد.",
-th:["الاسم","التصنيف","الموقع","التاريخ","القيمة التعليمية","الجانب التفاعلي","ملاءمة المجموعة"],tbc:"لم يُؤكَّد بعد",notC:"لم يتم التواصل",
-pEye:"البرنامج المقترح",pH:"جدول مقترح لشهر يناير 2027",pP:"التواريخ المعروفة معروضة كما وردت في الملخص. الفعاليات المتداخلة بدائل لبعضها، وليست خطة لحضورها كلها.",
-i1d:"7–9 يناير",i1p:"مؤتمر لنموذج الأمم المتحدة يديره طلاب. المشاركة أو الحضور كمراقبين يعتمد على الأهلية.",i2d:"9 يناير · 7:00–7:45 مساءً",i2p:"يقع ضمن أيام FormaMUN. اختر أحدهما أو تحقّق من أوقات الجلسات قبل الالتزام بالاثنين.",i3d:"12–14 يناير",i3p:"تجربة في الإنجليزية المهنية وبناء العلاقات. إمكانية دخول الطلاب لم تُؤكَّد بعد.",i4d:"التاريخ لم يُؤكَّد بعد",
-balH:"تشكيلة متوازنة لـ 20 طالبًا",balP:"اقتراح واحد، بشرط التأكيد: تجربة مهنية أو دولية واحدة (FormaMUN أو Future Minerals Forum)، وأمسية ثقافية (Culture on Tap)، وجلسة لبناء الفريق (SENSAS)، وزيارة تعليمية عملية (معرض الحوار أو واحة الملك سلمان للعلوم). تقسيم المجموعة إلى أربعة فرق من خمسة طلاب يُبقي ممارسة الإنجليزية نشطة.",
 wEye:"المقترح الرسمي",wH:"لماذا تهمّ هذه الرحلات",exB:"ملخص تنفيذي لإدارة القبول.",exP:"يقترح نادي اللغة الإنجليزية برنامجًا يضم ما يصل إلى تسع فرص لرحلات ميدانية في الرياض خلال يناير 2027 لمجموعة من 20 طالبًا، من منتديات دولية ومؤسسات ثقافية وورش إبداعية وتجارب جماعية. يضع كل نشاط الطلاب في مواقف حقيقية للتحدث بالإنجليزية ويربط ما يتعلمونه في الفصل بالتواصل العملي. جميع التواريخ وإمكانية الدخول والتكاليف وترتيبات المجموعة قيد التأكيد مع الجهات المنظِّمة، ولم يُجرَ أي حجز حتى الآن.",
 obj:["تحسين التواصل بالإنجليزية خارج الفصل","تطوير مهارات التحدث أمام الجمهور والعرض","بناء الثقة في المحادثات الواقعية","تشجيع العمل الجماعي والتعاون","زيادة الوعي الثقافي والانفتاح الدولي","تطوير مهارات بناء العلاقات المهنية","ربط التعلّم في الفصل بالتجارب العملية"],
 tEye:"متابعة الحجوزات والاستفسارات",tH:"تابِع كل تواصل",tLimB:"حدود هذه الأداة:",tLim:"هذه أداة متابعة تجريبية. البيانات تُحفظ فقط في هذا المتصفح (إن سمح بذلك)، ولا تُشارك بين الأجهزة أو الأشخاص، ولا ترسل أي بريد ولا تُجري أي حجز. يُدخل النادي بيانات التواصل بعد التحقق منها.",tReset:"مسح كل بيانات المتابعة",
@@ -276,9 +248,7 @@ function applyStatic(){var t=L();document.documentElement.lang=LANG;document.doc
 document.querySelectorAll("[data-t]").forEach(function(e){var v=t[e.getAttribute("data-t")];if(typeof v==="string")e.textContent=v});
 $("#lang").textContent=t.lang;$("#lang").setAttribute("lang",LANG==="ar"?"en":"ar");$("#q").placeholder=t.search;$("#q").setAttribute("aria-label",t.search);
 document.title=LANG==="ar"?"نادي اللغة الإنجليزية – رحلات يناير 2027":"English Club – January 2027 Field Trips";
-var ob=$("#obj");ob.innerHTML="";t.obj.forEach(function(s){ob.appendChild(el("div",{},s))});
-var tl=$("#tbcl");tl.innerHTML="";["tuwaiq","gee","dialogue","misk","science","sensas"].forEach(function(id){var o=D.filter(function(x){return x.id===id})[0];tl.appendChild(el("li",{},X(o).n))});
-var thr=$("#thr");thr.innerHTML="";t.th.forEach(function(h){thr.appendChild(el("th",{scope:"col"},h))})}
+var ob=$("#obj");ob.innerHTML="";t.obj.forEach(function(s){ob.appendChild(el("div",{},s))});}
 
 function mkChips(box,cb,get){box.innerHTML="";["all"].concat(CATS).forEach(function(c){var b=el("button",{"class":"chip",type:"button","aria-pressed":get()===c?"true":"false"},c==="all"?L().all:catName(c));b.onclick=function(){cb(c);mkChips(box,cb,get)};box.appendChild(b)})}
 function match(o,c,s){var okc=c==="all"||o.c.indexOf(c)>-1;var a=o.en,b=o.ar;var txt=[a.n,a.loc,a.d,a.w,a.a,b.n,b.loc,b.d,b.w,b.a].concat(o.c.map(function(k){return T.en.cat[k]+" "+T.ar.cat[k]})).join(" ").toLowerCase();return okc&&(!s||txt.indexOf(s)>-1)}
@@ -316,7 +286,6 @@ function pop(o){popId=o?o.id:null;var t=L(),p=$("#pop");p.innerHTML="";setMap(o)
 p.appendChild(el("h3",{},o.k+". "+x.n));p.appendChild(el("p",{"class":"meta"},o.c.map(catName).join(" · ")));p.appendChild(el("p",{},x.loc));if(o.tbcv)p.appendChild(el("p",{"class":"tc"},t.mTbcv));
 var r=el("div",{"class":"btns"});r.appendChild(el("a",{"class":"btn sm",href:gm(o),target:"_blank",rel:"noopener"},t.dirsS));r.appendChild(el("a",{"class":"btn sm sec",href:am(o),target:"_blank",rel:"noopener"},t.appleS));var b=el("button",{"class":"btn sm sec",type:"button"},t.details);b.onclick=function(){openD(o)};r.appendChild(b);p.appendChild(r)}
 
-function table(){var t=L(),tb=$("#tb");tb.innerHTML="";D.forEach(function(o){var x=X(o),r=el("tr");[x.n,o.c.map(catName).join(LANG==="ar"?"، ":", "),x.loc,x.when,x.w,x.i,t.tbc+": "+x.t.slice(0,2).join(LANG==="ar"?"، ":", ")].forEach(function(v){r.appendChild(el("td",{},v))});tb.appendChild(r)})}
 
 
 /* ===== STUDENT VOTE =====
@@ -397,7 +366,7 @@ function loadSite(){if(!FORM_READY)return;fetch(VOTE_API).then(function(r){retur
 GAL=(a.gallery||[]).map(function(m){if(!/^https:/.test(m.src||""))m.src="";return m});if(ch)render();extras()}).catch(function(){})}
 
 function renderAll(){applyStatic();mkChips($("#chips"),function(c){sel=c;render()},function(){return sel});mkChips($("#mchips"),function(c){ms=c;drawMap()},function(){return ms});
-render();drawMap();pop(popId?D.filter(function(o){return o.id===popId})[0]:null);table();buildVote();extras();["ename","eid","eopt","ecome"].forEach(function(k){$("#"+k).textContent=""})}
+render();drawMap();pop(popId?D.filter(function(o){return o.id===popId})[0]:null);buildVote();extras();["ename","eid","eopt","ecome"].forEach(function(k){$("#"+k).textContent=""})}
 $("#lang").onclick=function(){LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("ec2027-lang",LANG)}catch(e){}var d=$("#dlg");if(d.open)d.close();renderAll()};
 renderAll();syncVote();loadSite();
 </script>
